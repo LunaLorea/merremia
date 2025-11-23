@@ -5,6 +5,7 @@ result-*
 
 # Ignore automatically generated direnv output
 .direnv
+.dev
 
 # ---> Qt
 # C++ objects and libs

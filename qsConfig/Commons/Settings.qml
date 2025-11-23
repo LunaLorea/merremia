@@ -1,0 +1,1 @@
+/nix/store/ds019vdhszbhdvj4z1axm9m8fqslibkl-home-manager-files/.config/nix/modules/quickshell/qsConfig/Commons/Settings.qml
