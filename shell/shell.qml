@@ -22,7 +22,7 @@ ShellRoot {
     objectName: "bluetoothPanel"
   }
 
-  ControlCenterPanel {
+  ControlCenter {
     id: controlCenterPanel
     objectName: "controlCenterPanel"
   }
