@@ -1,4 +1,8 @@
-{runCommandLocal, ...}: let
+{
+  runCommandLocal,
+  merremia,
+  ...
+}: let
   qsConfig = ../qsConfig;
   shell = ../shell;
 in
@@ -7,6 +11,8 @@ in
     mkdir $out/shell
     echo "copy shell.qml"
     cp ${shell}/shell.qml $out/shell
+    mkdir $out/shell/Commons
+    cp ${merremia.config.colors.colorQml} $out/shell/Commons
     echo "linking static shell config"
     cp -as --update=none ${shell}/* $out/shell
     echo "linking generated files"

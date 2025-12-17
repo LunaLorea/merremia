@@ -5,7 +5,10 @@
   ...
 }: let
   cfg = config.merremia;
-  build = import ./build.nix {runCommandLocal = pkgs.runCommandLocal;};
+  build = import ./build.nix {
+    runCommandLocal = pkgs.runCommandLocal;
+    merremia = config.merremia;
+  };
   inherit
     (lib)
     mkIf
@@ -37,6 +40,10 @@ in {
       };
     };
   };
+
+  imports = [
+    ../configuration/colors.nix
+  ];
 
   config = mkIf cfg.enable {
     environment.systemPackages = [cfg.quickshell.package];
