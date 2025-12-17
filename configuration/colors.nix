@@ -11,7 +11,10 @@
     mkOption
     types
     ;
-
+  inherit (builtins)
+    elemAt filter;
+  # from nixpkgs
+  mapListToAttrs = f: l: lib.listToAttrs (map f l);
   # from https://github.com/arcnmx/nixexprs/tree/master
   fromYaml = lib: yaml:
     with lib; let
@@ -38,7 +41,7 @@
       mapListToAttrs attrLine lines'';
 
   importBase16 = input: let
-    importAttr = fromYaml input;
+    importAttr = fromYaml lib input;
   in
     with importAttr; {
       background = {
@@ -66,8 +69,8 @@
     };
 
   themes = {
-    merremia-dark = builtins.trace "test" importBase16 (builtins.readFile ../colorschemes/merremia-dark);
-    merremia-light = importBase16 (builtins.readFile ../colorschemes/merremia-light);
+    "merremia-dark" = importBase16 (builtins.readFile ../colorschemes/merremia-dark.yaml);
+    "merremia-light" = importBase16 (builtins.readFile ../colorschemes/merremia-light.yaml);
     
   };
   colorType =
@@ -76,7 +79,7 @@
       check = x: lib.match "#(([0-9a-fA-F]{2}){3}|([0-9a-fA-F]){3})" x;
     };
 
-  schemeSubmodule = {...}: let
+  schemeSubmodule = builtins.trace "test2" ({...}: let
     md = cfg.themes.merremia-dark;
     mdt = "merremia.config.colors.themes.merremia-dark";
     mkColorOption = section: name: extraDesc:
@@ -87,40 +90,42 @@
           then ""
           else ("\n" + extraDesc)
         }";
-        default = md.${section}.${name};
+        default = null;
         defaultText = mdt + "." + section + "." + name;
       };
   in {
-    background = {
-      primary = mkColorOption "background" "primary" "Used e.g. for the panel background.";
-      secondary = mkColorOption "background" "secondary" "Used e.g. for the bar background.";
-      tertiary = mkColorOption "background" "tertiary" "Rarely used.";
-      selection = mkColorOption "background" "selection" "Used e.g. for showing a selected element.";
-      highlight = mkColorOption "background" "highlight" "Used e.g. when hovering over a button.";
+    options = {
+      background = {
+        primary = mkColorOption "background" "primary" "Used e.g. for the panel background.";
+        secondary = mkColorOption "background" "secondary" "Used e.g. for the bar background.";
+        tertiary = mkColorOption "background" "tertiary" "Rarely used.";
+        selection = mkColorOption "background" "selection" "Used e.g. for showing a selected element.";
+        highlight = mkColorOption "background" "highlight" "Used e.g. when hovering over a button.";
+      };
+      foreground = {
+        primary = mkColorOption "foreground" "primary" "Used mainly for text.";
+        secondary = mkColorOption "foreground" "secondary" "Used e.g. for titles.";
+        tertiary = mkColorOption "foreground" "tertiary" "Rarely used.";
+      };
+      accent = {
+        orange = mkColorOption "accent" "orange" "";
+        yellow = mkColorOption "accent" "yellow" "";
+        green = mkColorOption "accent" "green" "";
+        turquoise = mkColorOption "accent" "turquoise" "";
+        aqua = mkColorOption "accent" "aqua" "";
+        purple = mkColorOption "accent" "purple" "";
+        pink = mkColorOption "accent" "pink" "";
+        lightred = mkColorOption "accent" "lightred" "";
+      };
     };
-    foreground = {
-      primary = mkColorOption "foreground" "primary" "Used mainly for text.";
-      secondary = mkColorOption "foreground" "secondary" "Used e.g. for titles.";
-      tertiary = mkColorOption "foreground" "tertiary" "Rarely used.";
-    };
-    accent = {
-      orange = mkColorOption "accent" "orange" "";
-      yellow = mkColorOption "accent" "yellow" "";
-      green = mkColorOption "accent" "green" "";
-      turquoise = mkColorOption "accent" "turquoise" "";
-      aqua = mkColorOption "accent" "aqua" "";
-      purple = mkColorOption "accent" "purple" "";
-      pink = mkColorOption "accent" "pink" "";
-      lightred = mkColorOption "accent" "lightred" "";
-    };
-  };
+  });
 in {
   options.merremia.config.colors = {
     # The chosen colortheme. defaults to the
     colortheme = mkOption {
       type = types.submodule schemeSubmodule;
       description = "The base Colortheme to be used";
-      default = builtins.trace "test2" cfg.themes.merremia-dark;
+      default = cfg.themes.merremia-dark;
       defaultText = "merremia.config.colors.themes.merremia-dark";
     };
     themes = mkOption {
@@ -135,7 +140,7 @@ in {
       cs = cfg.colortheme;
       qmlColors = pkgs.writeTextFile {
         name = "Colors.qml";
-        text = builtins.trace "test3 ${lib.strings.concatStrings (lib.catAttrs "aqua" [(lib.getAttr "accent" (importBase16 (builtins.readFile ../colorschemes/merremia-dark)))])}" ''
+        text = ''
           pragma Singleton
 
           import Quickshell
