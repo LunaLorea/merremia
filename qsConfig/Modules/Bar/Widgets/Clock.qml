@@ -19,7 +19,7 @@ Rectangle {
   implicitHeight: Style.capsuleHeight * scaling
 
   radius: Style.radiusS * scaling
-  color: Settings.bar.capsule ? Colors.mSurfaceVariant : Colors.transparent
+  color: Settings.bar.capsule ? Colors.bgSecondary : Colors.transparent
 
   Item {
     id: clockContainer
@@ -44,7 +44,7 @@ Rectangle {
 
             font.pointSize: Style.fontSizeM * root.scaling
             font.weight: Style.fontWeightBold
-            color: Colors.mOnSurface
+            color: Colors.fgSecondary
 
             wrapMode: Text.WordWrap
             Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter

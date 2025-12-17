@@ -21,11 +21,10 @@ Rectangle {
   property bool allowClickWhenDisabled: false
   property bool hovering: false
 
-  property color colorBg: Settings.bar.backgroundOpacity.section > 0 ?
-    (Settings.bar.capsule ? Colors.mSurfaceVariant : Colors.mSurface) : Colors.transparent
-  property color colorFg: Colors.mOnSurface
-  property color colorBgHover: Colors.mTertiary
-  property color colorFgHover: Colors.mOnTertiary
+  property color colorBg: Settings.bar.capsule ? Colors.bgSecondary : Colors.transparent
+  property color colorFg: Colors.fgPrimary
+  property color colorBgHover: Colors.bgHighlight
+  property color colorFgHover: Colors.fgTertiary
 
   signal entered
   signal exited

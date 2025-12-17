@@ -62,9 +62,12 @@ Item {
       model: root.localWorkspaces
 
       Rectangle {
+        property bool isHovered: false
+        property color textColor: ( model.isFocused || isHovered ) ? Colors.fgTertiary : Colors.fgSecondary
+
         width: (Settings.bar.capsule ? (model.isFocused ? 40 : Style.capsuleHeight) : Style.capsuleHeight) * scaling
         height: 25 * scaling
-        color: model.isFocused ? Colors.mOutline : ( Settings.bar.backgroundOpacity.section > 0 ? Colors.mSurface : Colors.transparent )
+        color: isHovered ? Colors.bgHighlight : (model.isFocused ? Colors.bgSelection : Colors.transparent)
         radius: (Settings.bar.capsule ? width * 0.5 : Style.radiusXS) * scaling
 
         Behavior on color {
@@ -80,9 +83,10 @@ Item {
           }
         }
 
-        property color text: Colors.mOnSurface
+        property color text: Colors.fgSecondary
 
         NText {
+          color: parent.textColor
           anchors {
             verticalCenter: parent.verticalCenter
             horizontalCenter: parent.horizontalCenter
@@ -106,12 +110,10 @@ Item {
           cursorShape: Qt.PointingHandCursor
 
           onEntered: {
-            parent.color = Colors.mTertiary
-            parent.text = Colors.mOnTertiary
+            parent.isHovered = true
           }
           onExited: {
-            parent.color = model.isFocused ? Colors.mOutline : Colors.mSurface
-            parent.text = Colors.mOnSurface
+            parent.isHovered = false
           }
 
           onClicked: function (mouse) {
