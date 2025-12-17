@@ -76,7 +76,7 @@
   colorType =
     types.str
     // {
-      check = x: lib.match "#(([0-9a-fA-F]{2}){3}|([0-9a-fA-F]){3})" x;
+      check = x: (lib.match "#(([0-9a-fA-F]{2}){3}|([0-9a-fA-F]){3})" x) != null;
     };
 
   schemeSubmodule = builtins.trace "test2" ({...}: let
