@@ -9,7 +9,7 @@ Text {
 
   font.pointSize: Style.fontSizeM * scaling
   font.weight: Style.fontWeightMedium
-  color: Colors.mOnSurface
+  color: Colors.fgSecondary
   elide: Text.ElideRight
   wrapMode: Text.NoWrap
   verticalAlignment: Text.AlignVCenter

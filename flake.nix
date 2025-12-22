@@ -26,5 +26,7 @@
         default = pkgs.callPackage ./nix/shell.nix {};
       }
     );
+
+    lib = import ./lib {lib=nixpkgs.lib;};
   };
 }

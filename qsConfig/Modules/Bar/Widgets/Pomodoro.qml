@@ -140,13 +140,13 @@ Item {
     function getColor() {
       switch (root.state) {
         case 1:
-        return Colors.mTertiary
+        return Colors.accOrange
         case 2:
         case 5:
-        return Colors.mWarning
+        return Colors.accYellow
         case 3:
         case 4:
-        return Colors.mGreen
+        return Colors.accGreen
         default:
         return Colors.transparent
       }

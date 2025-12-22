@@ -49,7 +49,7 @@ Variants {
 
           Rectangle {
             anchors.fill: parent
-            color: Colors.mSurface
+            color: Colors.bgSecondary
             opacity: Settings.bar.backgroundOpacity.bar
           }
 
