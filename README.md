@@ -5,7 +5,7 @@ System shell based on quickshell and configured using nix options.
 Add required input 
 ```nix
 merremia = {
-  url = "git+https://codeberg.org/lunalore/Merremia?ref=main";
+  url = "git+https://codeberg.org/lunalorea/Merremia?ref=main";
 };
 ```
 and enable the module
@@ -22,7 +22,7 @@ modules = [ merremia.nixosModules.default ]; # Imports the merremia nix config, 
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
     merremia = {
-      url = "git+https://codeberg.org/lunalore/Merremia?ref=main";
+      url = "git+https://codeberg.org/lunalorea/Merremia?ref=main";
       inputs.nixpkgs.follows = "nixpkgs"; # Make sure dependencies are not installed twice by using the same version of nixpkgs. Lowers reproducabillity, by bugs try without this option.
     };
   };
@@ -51,7 +51,7 @@ merremia = {
 ## Development
 Clone repository:
 ```console
-git clone ssh://git@codeberg.org/lunalore/Merremia.git
+git clone ssh://git@codeberg.org/lunalorea/Merremia.git
 ```
 #### Active development:
 If you run
@@ -64,13 +64,13 @@ Make sure your System config is set up according to the [Getting Started](#getti
 Change the url in your flake from
 ```nix
 merremia = {
-  url = "git+https://codeberg.org/lunalore/Merremia?ref=main";
+  url = "git+https://codeberg.org/lunalorea/Merremia?ref=main";
 };
 ```
 to
 ```nix
 merremia = {
-  #url = "git+https://codeberg.org/lunalore/Merremia?ref=main";
+  #url = "git+https://codeberg.org/lunalorea/Merremia?ref=main";
   url = "path:</absolute/path/to/repository>";
 };
 ```
