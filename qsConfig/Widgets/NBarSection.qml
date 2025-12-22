@@ -19,11 +19,11 @@ Item {
   Rectangle {
     anchors.fill: parent
     opacity: Settings.bar.backgroundOpacity.section
-    color: (widgets.width > 0) ? Colors.mSurface : Colors.transparent
+    color: (widgets.width > 0) ? Colors.bgSecondary : Colors.transparent
     radius: Settings.bar.floating ? Style.radiusXXS : 0
   }
 
-  implicitWidth: widgets.width + (Settings.bar.floating ? (Style.marginM * 2) : 0) * scaling
+  implicitWidth: widgets.width + (Style.marginM * 2 * scaling)
   implicitHeight: Style.barHeight * scaling
 
 

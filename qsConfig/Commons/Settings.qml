@@ -16,7 +16,7 @@ Singleton {
   // --- bar settings
   property var bar: {
     "backgroundOpacity": {
-      "bar": 0.000000,
+      "bar": 1.000000,
       "section": 0.000000,
       "widgetSeparator": 0.000000
     },

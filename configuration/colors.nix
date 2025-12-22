@@ -11,75 +11,21 @@
     mkOption
     types
     ;
-  inherit (builtins)
-    elemAt filter;
-  # from nixpkgs
-  mapListToAttrs = f: l: lib.listToAttrs (map f l);
-  # from https://github.com/arcnmx/nixexprs/tree/master
-  fromYaml = lib: yaml:
-    with lib; let
-      stripLine = line: elemAt (builtins.match "([^#]*)(#.*|)" line) 0;
-      usefulLine = line: builtins.match "[ \\t]*" line == null;
-      parseString = token: let
-        match = builtins.match ''([^"]+|"([^"]*)" *)'' token;
-      in
-        if match == null
-        then throw ''YAML string parse failed: "${token}"''
-        else if elemAt match 1 != null
-        then elemAt match 1
-        else elemAt match 0;
-      attrLine = line: let
-        match = builtins.match "([^ :]+): *(.*?) *" line;
-      in
-        if match == null
-        then throw ''YAML parse failed: "${line}"''
-        else nameValuePair (elemAt match 0) (parseString (elemAt match 1));
-      lines = splitString "\n" yaml;
-      lines' = map stripLine lines;
-      lines'' = filter usefulLine lines';
-    in
-      mapListToAttrs attrLine lines'';
 
-  importBase16 = input: let
-    importAttr = fromYaml lib input;
-  in
-    with importAttr; {
-      background = {
-        primary = lib.mkDefault ("#" + base00);
-        secondary = lib.mkDefault ("#" + base01);
-        tertiary = lib.mkDefault ("#" + base07);
-        selection = lib.mkDefault ("#" + base02);
-        highlight = lib.mkDefault ("#" + base03);
-      };
-      foreground = {
-        primary = lib.mkDefault ("#" + base05);
-        secondary = lib.mkDefault ("#" + base04);
-        tertiary = lib.mkDefault ("#" + base06);
-      };
-      accent = {
-        orange = lib.mkDefault ("#" + base08);
-        yellow = lib.mkDefault ("#" + base09);
-        green = lib.mkDefault ("#" + base0A);
-        turquoise = lib.mkDefault ("#" + base0B);
-        aqua = lib.mkDefault ("#" + base0C);
-        purple = lib.mkDefault ("#" + base0D);
-        pink = lib.mkDefault ("#" + base0E);
-        lightred = lib.mkDefault ("#" + base0F);
-      };
-    };
+  inherit (import ../lib {lib = lib;}) importBase16;
 
   themes = {
     "merremia-dark" = importBase16 (builtins.readFile ../colorschemes/merremia-dark.yaml);
     "merremia-light" = importBase16 (builtins.readFile ../colorschemes/merremia-light.yaml);
-    
   };
+
   colorType =
     types.str
     // {
       check = x: (lib.match "#[0-9a-fA-F]{2}{3}|[0-9a-fA-F]{3}" x) != null;
     };
 
-  schemeSubmodule = builtins.trace "test2" ({...}: let
+  schemeSubmodule = let
     md = cfg.themes.merremia-dark;
     mdt = "merremia.config.colors.themes.merremia-dark";
     mkColorOption = section: name: extraDesc:
@@ -118,7 +64,7 @@
         lightred = mkColorOption "accent" "lightred" "";
       };
     };
-  });
+  };
 in {
   options.merremia.config.colors = {
     # The chosen colortheme. defaults to the
@@ -149,24 +95,24 @@ in {
           Singleton {
             id: root
 
-            property color bgPrimary: "${cs.background.primary}"
-            property color bgSecondary: "${cs.background.secondary}"
-            property color bgTertiary: "${cs.background.tertiary}"
-            property color bgSelection: "${cs.background.selection}"
-            property color bgHighlight: "${cs.background.highlight}"
+            property color bgPrimary: "${cs.background.primary}"    // base00
+            property color bgSecondary: "${cs.background.secondary}"  // base01
+            property color bgTertiary: "${cs.background.tertiary}"   // base07
+            property color bgSelection: "${cs.background.selection}"  // base02
+            property color bgHighlight: "${cs.background.highlight}"  // base03
 
-            property color fgPrimary: "${cs.foreground.primary}"
-            property color fgSecondary: "${cs.foreground.secondary}"
-            property color fgTertiary: "${cs.foreground.tertiary}"
+            property color fgPrimary: "${cs.foreground.primary}"    // base05
+            property color fgSecondary: "${cs.foreground.secondary}"  // base04
+            property color fgTertiary: "${cs.foreground.tertiary}"   // base06
 
-            property color accOrange: "${cs.accent.orange}"
-            property color accYellow: "${cs.accent.yellow}"
-            property color accGreen: "${cs.accent.green}"
-            property color accTurqouise: "${cs.accent.turquoise}"
-            property color accAqua: "${cs.accent.aqua}"
-            property color accPurple: "${cs.accent.purple}"
-            property color accPink: "${cs.accent.pink}"
-            property color accLightred: "${cs.accent.lightred}"
+            property color accOrange: "${cs.accent.orange}"    // base08
+            property color accYellow: "${cs.accent.yellow}"    // base09
+            property color accGreen: "${cs.accent.green}"     // base0A
+            property color accTurqouise: "${cs.accent.turquoise}" // base0B
+            property color accAqua: "${cs.accent.aqua}"      // base0C
+            property color accPurple: "${cs.accent.purple}"    // base0D
+            property color accPink: "${cs.accent.pink}"      // base0E
+            property color accLightred: "${cs.accent.lightred}"  // base0F
 
             // --- Key Colors:
             property color mPrimary: "#c7a1d8"
