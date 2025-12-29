@@ -18,14 +18,29 @@ Singleton {
 
   function onSettingsLoaded() {
     // Initialize cache from Settings once they are loaded on startup
-    var monitors = Settings.monitors || []
+    var monitors = Config.monitors || []
     for (var i = 0; i < monitors.length; i++) {
       if (monitors[i].name && monitors[i].scale !== undefined) {
         currentMonitors[monitors[i].name] = {
           scale: monitors[i].scale / 4.5,
-          showBar: monitors[i].showBar,
-          barPosition: monitors[i].barPosition,
-          barWidgets: monitors[i].barWidgets
+          showBar: true,
+          barPosition: "top",
+          barWidgets: {
+            "left": [
+              "systemMonitor",
+              "workspaces"
+            ],
+            "middle": [
+              "clock"
+            ],
+            "right": [
+              "pomodoro",
+              "wifi",
+              "bluetooth",
+              "audio",
+              "controlCenter"
+            ]
+          }
         }
         Logger.log("ScreenService", "Caching settings for", monitors[i].name, ":", monitors[i].scale)
       }
