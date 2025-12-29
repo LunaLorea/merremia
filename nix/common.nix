@@ -42,7 +42,7 @@ in {
   };
 
   imports = [
-    ../configuration/colors.nix
+    ../configuration
   ];
 
   config = mkIf cfg.enable {

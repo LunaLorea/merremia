@@ -27,6 +27,6 @@
       }
     );
 
-    lib = import ./lib {lib=nixpkgs.lib;};
+    lib = import ./lib {lib = nixpkgs.lib;};
   };
 }
