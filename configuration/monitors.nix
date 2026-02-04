@@ -23,7 +23,7 @@ in {
     }));
     default = {"*" = {};};
   };
-  
+
   config = {
     merremia.config.monitors = {
       "*" = {

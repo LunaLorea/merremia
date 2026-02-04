@@ -65,6 +65,7 @@ Singleton {
   // -------------------------------------------
   // Get bar position status from cache
   function getScreenBarPositionByName(aScreenName) {
+    return getScreenAttrByName(aScreenName, "barPosition");
     try {
       var barPosition = currentMonitors["*"].barPosition
       if ( currentMonitors[aScreenName] !== undefined ) {
@@ -78,6 +79,10 @@ Singleton {
       //Logger.warn(e)
     }
     return "top"
+  }
+
+  function getScreenAttrByName(aScreenName, aScreenAttr) {
+      return (currentMonitors.hasOwnProperty(aScreenName) && currentMonitors[aScreenName].hasOwnProperty(aScreenAttr)) ? currentMonitors[aScreenName][aScreenAttr] : currentMonitors["*"][aScreenAttr];
   }
   // -------------------------------------------
   // get bar show status for screen

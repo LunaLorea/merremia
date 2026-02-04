@@ -38,13 +38,7 @@
 
       // --- bar settings
       property var bar: {
-        "backgroundOpacity": {
-          "bar": 1.0,
-          "section": 0.0,
-          "widgetSeparator": 1.0,
-        },
-        "capsule": false,
-        "floating": false,
+        ${config.merremia.modules.bar.configString}
       }
 
       // --- monitors

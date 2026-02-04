@@ -13,10 +13,10 @@ Variants {
   delegate: Loader {
     id: root
     required property ShellScreen modelData
+    property var config: Config.bar.monitors[modelData.name] || Config.bar.monitors["*"]
     property real scaling: ScalingService.getScreenScale(modelData)
-    property string barPosition: ScalingService.getScreenBarPosition(modelData)
-
-    active: ScalingService.getScreenShowBar(modelData)
+    property string barPosition: config.barPosition
+    active: config.showBar
 
 
     sourceComponent: PanelWindow {
@@ -67,7 +67,9 @@ Variants {
               model: ["left", "middle", "right"]
               delegate: NBarSection {
                 position: modelData
+                widgets: config.barWidgets[modelData]
                 screen: root.modelData
+                Component.onCompleted: Logger.log("widgetsBarConfig", config.barWidgets[modelData])
               }
             }
           }
