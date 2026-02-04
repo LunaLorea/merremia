@@ -30,7 +30,7 @@ Variants {
       }
 
 
-      implicitHeight:  (Style.barHeight + ( Settings.bar.floating ? Style.marginXS : 0 )) * scaling
+      implicitHeight:  (Style.barHeight + ( Config.bar.floating ? Style.marginXS : 0 )) * scaling
       color: Colors.transparent
 
       Loader {
@@ -47,20 +47,22 @@ Variants {
             acceptedButtons: Qt.RightButton
           }
 
-          Rectangle {
-            anchors.fill: parent
-            color: Colors.bgSecondary
-            opacity: Settings.bar.backgroundOpacity.bar
-          }
 
           // --- Bar Layout
           Item {
 
+            Rectangle {
+              anchors.fill: parent
+              color: Colors.bgSecondary
+              opacity: Settings.bar.backgroundOpacity.bar
+            }
+
             anchors {
               fill: parent
-              leftMargin: Settings.bar.floating ? Style.marginS * scaling : 0
-              rightMargin: Settings.bar.floating ? Style.marginS * scaling : 0
-              topMargin: Settings.bar.floating ? Style.marginXS * scaling : 0
+              leftMargin: Config.bar.floating ? Style.marginS * scaling : 0
+              rightMargin: Config.bar.floating ? Style.marginS * scaling : 0
+              topMargin: Config.bar.floating && config.barPosition == "top" ? Style.marginS * scaling : 0
+              bottomMargin: Config.bar.floating && config.barPosition == "bottom" ? Style.marginS * scaling : 0
             }
             // Sections
             Repeater {
