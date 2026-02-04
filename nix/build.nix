@@ -18,6 +18,4 @@ in
     cp ${merremia.config.configFile} $out/shell/Commons/Config.qml
     echo "linking static shell config"
     cp -as --update=none ${shell}/* $out/shell
-    echo "linking generated files"
-    cp -as --update=none ${qsConfig}/* $out/shell
   ''

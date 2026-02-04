@@ -12,9 +12,10 @@ Item {
   id: root
 
   property string position: "middle"
+  property var widgets
   property ShellScreen screen
   property real scaling: ScalingService.getScreenScale(screen)
-
+  Component.onCompleted: Logger.log("widget", widgets)
 
   Rectangle {
     anchors.fill: parent
@@ -45,7 +46,7 @@ Item {
     Repeater {
 
       // Loading Widgets from Settings
-      model: ScalingService.getScreenBarWidgets(root.screen, position)
+      model: root.widgets
 
       delegate: RowLayout {
         spacing: Style.marginS * scaling

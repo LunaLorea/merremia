@@ -43,6 +43,7 @@ in {
 
   imports = [
     ../configuration
+    ../modules
   ];
 
   config = mkIf cfg.enable {
