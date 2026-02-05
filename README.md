@@ -47,7 +47,7 @@ merremia = {
 };
 ```
 ## Configuration
- Coming soon.
+Find the most important options [here](docs/configuration.md)
 ## Development
 Clone repository:
 ```console
