@@ -47,6 +47,7 @@ Variants {
             acceptedButtons: Qt.RightButton
           }
 
+          NBackground {}
 
           // --- Bar Layout
           Item {

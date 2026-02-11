@@ -30,8 +30,8 @@ RowLayout {
     implicitWidth: Math.round(root.baseSize * .85 * scaling) * 2
     implicitHeight: Math.round(root.baseSize * scaling * .5) * 2
     radius: height * 0.5
-    color: root.checked ? Colors.mPrimary : Colors.mSurface
-    border.color: Colors.mOutline
+    color: root.checked ? Colors.fgSecondary : Colors.bgSecondary
+    border.color: Colors.fgTertiary
     border.width: Math.max(1, Style.borderS * scaling)
 
     Behavior on color {
@@ -51,7 +51,7 @@ RowLayout {
       implicitWidth: Math.round(root.baseSize * 0.4 * scaling) * 2
       implicitHeight: Math.round(root.baseSize * 0.4 * scaling) * 2
       radius: height * 0.5
-      color: root.checked ? Colors.mOnPrimary : Colors.mPrimary
+      color: root.checked ? Colors.bgSecondary : Colors.fgSecondary
       border.color: root.checked ? Colors.mSurface : Colors.mSurface
       border.width: Math.max(1, Style.borderM * scaling)
       anchors.verticalCenter: parent.verticalCenter

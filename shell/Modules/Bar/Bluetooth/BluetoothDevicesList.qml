@@ -23,7 +23,7 @@ ColumnLayout {
   NText {
     text: root.label
     font.pointSize: Style.fontSizeL * scaling
-    color: Colors.mSecondary
+    color: Colors.fgPrimary
     font.weight: Style.fontWeightMedium
     Layout.fillWidth: true
     visible: root.model.length > 0
@@ -42,20 +42,20 @@ ColumnLayout {
       readonly property bool canDisconnect: BluetoothService.canDisconnect(modelData)
       readonly property bool isBusy: BluetoothService.isDeviceBusy(modelData)
 
-      function getContentColor(defaultColor = Colors.mOnSurface) {
+      function getContentColor(defaultColor = Colors.fgPrimary) {
         if (modelData.pairing || modelData.state === BluetoothDeviceState.Connecting)
-          return Colors.mPrimary
+        return Colors.fgPrimary
         if (modelData.blocked)
-          return Colors.mError
+          return Colors.accRed
         return defaultColor
       }
 
       Layout.fillWidth: true
       Layout.preferredHeight: deviceLayout.implicitHeight + (Style.marginM * scaling * 2)
       radius: Style.radiusM * scaling
-      color: Colors.mSurface
+      color: Colors.bgSecondary
       border.width: Math.max(1, Style.borderS * scaling)
-      border.color: getContentColor(Colors.mOutline)
+      border.color: getContentColor(Colors.fgTertiary)
 
       RowLayout {
         id: deviceLayout
@@ -68,7 +68,7 @@ ColumnLayout {
         NIcon {
           icon: BluetoothService.getDeviceIcon(modelData)
           font.pointSize: Style.fontSizeXXL * scaling
-          color: getContentColor(Colors.mOnSurface)
+          color: getContentColor(Colors.fgPrimary)
           Layout.alignment: Qt.AlignVCenter
         }
 
@@ -82,7 +82,7 @@ ColumnLayout {
             font.pointSize: Style.fontSizeM * scaling
             font.weight: Style.fontWeightMedium
             elide: Text.ElideRight
-            color: getContentColor(Colors.mOnSurface)
+            color: getContentColor(Colors.fgPrimary)
             Layout.fillWidth: true
           }
 
@@ -91,7 +91,7 @@ ColumnLayout {
             text: BluetoothService.getStatusString(modelData)
             visible: text !== ""
             font.pointSize: Style.fontSizeXS * scaling
-            color: getContentColor(Colors.mOnSurfaceVariant)
+            color: getContentColor(Colors.fgSecondary)
           }
 
           // Signal Strength
@@ -104,21 +104,21 @@ ColumnLayout {
             NText {
               text: BluetoothService.getSignalStrength(modelData)
               font.pointSize: Style.fontSizeXS * scaling
-              color: getContentColor(Colors.mOnSurfaceVariant)
+              color: getContentColor(Colors.fgSecondary)
             }
 
             NIcon {
               visible: modelData.signalStrength > 0 && !modelData.pairing && !modelData.blocked
               icon: BluetoothService.getSignalIcon(modelData)
               font.pointSize: Style.fontSizeXS * scaling
-              color: getContentColor(Colors.mOnSurface)
+              color: getContentColor(Colors.fgPrimary)
             }
 
             NText {
               visible: modelData.signalStrength > 0 && !modelData.pairing && !modelData.blocked
               text: (modelData.signalStrength !== undefined && modelData.signalStrength > 0) ? modelData.signalStrength + "%" : ""
               font.pointSize: Style.fontSizeXS * scaling
-              color: getContentColor(Colors.mOnSurface)
+              color: getContentColor(Colors.fgSecondary)
             }
           }
 
@@ -127,7 +127,7 @@ ColumnLayout {
             visible: modelData.batteryAvailable
             text: BluetoothService.getBattery(modelData)
             font.pointSize: Style.fontSizeXS * scaling
-            color: getContentColor(Colors.mOnSurfaceVariant)
+            color: getContentColor(Colors.fgSecondary)
           }
         }
 
@@ -146,9 +146,9 @@ ColumnLayout {
           fontWeight: Style.fontWeightMedium
           backgroundColor: {
             if (device.canDisconnect && !isBusy) {
-              return Colors.mError
+              return Colors.accRed
             }
-            return Colors.mPrimary
+            return Colors.bgTertiary
           }
           tooltipText: root.tooltipText
           text: {
