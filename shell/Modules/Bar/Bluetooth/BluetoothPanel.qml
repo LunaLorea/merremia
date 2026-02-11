@@ -29,14 +29,14 @@ NPanel {
         NIcon {
           icon: "bluetooth-on"
           font.pointSize: Style.fontSizeXXL * scaling
-          color: Colors.mPrimary
+          color: Colors.fgPrimary
         }
 
         NText {
           text: "Bluetooth"
           font.pointSize: Style.fontSizeL * scaling
           font.weight: Style.fontWeightBold
-          color: Colors.mOnSurface
+          color: Colors.fgPrimary
           Layout.fillWidth: true
         }
 
@@ -86,21 +86,21 @@ NPanel {
           NIcon {
             icon: "bluetooth-off"
             font.pointSize: 64 * scaling
-            color: Colors.mOnSurfaceVariant
+            color: Colors.fgTertiary
             Layout.alignment: Qt.AlignHCenter
           }
 
           NText {
             text: "Bluetooth is disabled"
             font.pointSize: Style.fontSizeL * scaling
-            color: Colors.mOnSurfaceVariant
+            color: Colors.fgSecondary
             Layout.alignment: Qt.AlignHCenter
           }
 
           NText {
             text: "Enable Bluetooth to see available Devices"
             font.pointSize: Style.fontSizeS * scaling
-            color: Colors.mOnSurfaceVariant
+            color: Colors.fgTertiary
             Layout.alignment: Qt.AlignHCenter
           }
         }
@@ -186,7 +186,7 @@ NPanel {
               NIcon {
                 icon: "refresh"
                 font.pointSize: Style.fontSizeXXL * 1.5 * scaling
-                color: Colors.mPrimary
+                color: Colors.fgPrimary
 
                 RotationAnimation on rotation {
                   running: true
@@ -200,14 +200,14 @@ NPanel {
               NText {
                 text: "Scanning for devices..."
                 font.pointSize: Style.fontSizeL * scaling
-                color: Colors.mOnSurface
+                color: Colors.fgSecondary
               }
             }
 
             NText {
               text: "Make sure your device is in pairing mode."
               font.pointSize: Style.fontSizeM * scaling
-              color: Colors.mOnSurfaceVariant
+              color: Colors.fgSecondary
               Layout.alignment: Qt.AlignHCenter
             }
           }

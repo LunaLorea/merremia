@@ -208,11 +208,9 @@ Loader {
           spread: 2 * scaling
           color: Qt.darker(Colors.mPrimary)
         }
-        Rectangle {
-          anchors.fill: parent
-          radius: parent.radius
-          color: parent.color
-        }
+
+        NBackground {}
+
         id: panelBackground
         color: panelBackgroundColor
         radius: Style.radiusXXS * scaling
