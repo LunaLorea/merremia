@@ -87,6 +87,7 @@ in {
               type = types.listOf lib.types.str;
               default = [
                 "pomodoro"
+                "battery"
                 "wifi"
                 "bluetooth"
                 "audio"
@@ -160,6 +161,7 @@ in {
             ];
             right = mkDefault [
               "pomodoro"
+              "battery"
               "wifi"
               "bluetooth"
               "audio"

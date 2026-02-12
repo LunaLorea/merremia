@@ -71,6 +71,20 @@ Singleton {
     "pomodoro": "",
     "pomodoro-working": "",
     "pomodoro-pause": "",
-    "pomodoro-break": "󰶞"
+    "pomodoro-break": "󰶞",
+
+    "battery-100": "󰁹",
+    "battery-10": "󰁺",
+    "battery-20": "󰁻",
+    "battery-30": "󰁼",
+    "battery-40": "󰁽",
+    "battery-50": "󰁾",
+    "battery-60": "󰁿",
+    "battery-70": "󰂀",
+    "battery-80": "󰂁",
+    "battery-90": "󰂂",
+    "battery-0": "󰂎",
+    "battery-charging": "󰂄",
+    "battery-error": "󰂃",
   }
 }
