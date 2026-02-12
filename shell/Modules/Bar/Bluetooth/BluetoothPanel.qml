@@ -12,8 +12,8 @@ NPanel {
   id: root
 
   panelKeyboardFocus: true
-  scaling: 1
 
+  Component.onCompleted: Logger.log(scaling)
   panelContent: Rectangle {
     color: Colors.transparent
 

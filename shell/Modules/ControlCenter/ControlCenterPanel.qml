@@ -13,9 +13,10 @@ NPanel {
   Component.onCompleted: Logger.log(scaling)
   panelKeyboardFocus: true
 
-  panelContent: Item {
+  panelContent: Rectangle {
     id: content
 
+    anchors.fill: parent
     property real cardSpacing: Style.marginL * scaling
 
     // Layout content
@@ -23,7 +24,9 @@ NPanel {
       id: layout
       x: content.cardSpacing
       y: content.cardSpacing
-      width: parent.width - (2 * content.cardSpacing)
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.margins: cardSpacing
       spacing: content.cardSpacing
 
 
