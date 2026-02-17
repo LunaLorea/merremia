@@ -15,8 +15,8 @@
   inherit (import ../lib {lib = lib;}) importBase16;
 
   themes = {
-    "merremia-dark" = config.merremia.lib.importBase16FromFile ../colorschemes/merremia-dark.yaml;
-    "merremia-light" = config.merremia.lib.importBase16FromFile ../colorschemes/merremia-light.yaml;
+    "merremia-dark" = config.merremia.lib.importBase16.fromFile ../colorschemes/merremia-dark.yaml;
+    "merremia-light" = config.merremia.lib.importBase16.fromFile ../colorschemes/merremia-light.yaml;
   };
 
   colorType =
