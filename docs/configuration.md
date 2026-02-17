@@ -42,10 +42,16 @@ merremia.config.colors = {
   };
 };
 ```
-You can also import a Base16 file using the readBase16 library function. If you have the yaml code as a string use importBase16 instead.
+Import a Colorscheme that you already have in your nix config (eg. Stylix/nix-colors) using the fromAttrs import function
 ```nix
 merremia.config.colors = {
-  colortheme = merremia.lib.readBase16 <path>;
+  colortheme = merremia.lib.importBase16.fromAttrs config.lib.stylix.colors; # Base16 Attrs
+};
+```
+You can also import a Base16 file using the fromFile library function. If you have the yaml code as a string use fromStr instead.
+```nix
+merremia.config.colors = {
+  colortheme = merremia.lib.importBase16.fromFile <path>; # yaml file
 };
 ```
 Or choose a native color theme. Available themes are "merremia-dark" (default) and "merremia-light".
