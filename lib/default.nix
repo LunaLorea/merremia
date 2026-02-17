@@ -3,8 +3,8 @@
   readYaml = file: fromYaml (builtins.readFile file);
 
   importBase16 = {
-    fromAttrs = import ./importBase16FromAttrs.nix lib;
-    fromStr = import ./importBase16FromStr.nix lib fromYaml;
+    fromAttrs = import ./importBase16/fromAttrs.nix lib;
+    fromStr = import ./importBase16/fromStr.nix lib fromYaml;
     fromFile = file: importBase16.fromStr (builtins.readFile file);
   };
 }
