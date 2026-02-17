@@ -42,7 +42,7 @@ merremia.config.colors = {
   };
 };
 ```
-Import a Colorscheme that you already have in your nix config (eg. Stylix/nix-colors) using the fromAttrs import function
+Import a color scheme that you already have in your nix config (eg. Stylix/nix-colors) using the fromAttrs import function
 ```nix
 merremia.config.colors = {
   colortheme = merremia.lib.importBase16.fromAttrs config.lib.stylix.colors; # Base16 Attrs
