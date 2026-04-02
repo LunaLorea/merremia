@@ -7,11 +7,17 @@
   cfg = config.merremia.modules.bar.widgets.battery;
   inherit
     (lib)
+    mkIf
     mkOption
     types
     ;
 in {
   options.merremia.modules.bar.widgets.battery = {
+    enable = mkOption {
+      description = "Enable upower battery widget. Needed to install and enable upower.";
+      default = true;
+      type = types.bool;
+    };
     template = mkOption {
       description = "A string describing the way the battery status is displayed. Possible variables are: $percent, $icon";
       default = "$icon $percent%";
@@ -33,5 +39,6 @@ in {
   };
   config = {
     environment.systemPackages = [cfg.powerController];
+    services.upower.enable = mkIf cfg.enable true;
   };
 }
