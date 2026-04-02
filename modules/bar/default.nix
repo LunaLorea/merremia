@@ -12,6 +12,10 @@
     types
     ;
 in {
+  imports = [
+    ./widgets/battery.nix
+  ];
+
   options.merremia.modules.bar = {
     enable = mkOption {
       description = "Enable the bar module.";
@@ -87,6 +91,7 @@ in {
               type = types.listOf lib.types.str;
               default = [
                 "pomodoro"
+                "battery"
                 "wifi"
                 "bluetooth"
                 "audio"
@@ -139,6 +144,11 @@ in {
         "monitors": {
           ${lib.strings.concatStringsSep "\n    " (lib.mapAttrsToList mkMonitorConfig cfg.monitors)}
         },
+        "widgets": {
+          "battery": {
+            ${cfg.widgets.battery.configString}
+          }
+        }
       '';
     };
   };
@@ -160,6 +170,7 @@ in {
             ];
             right = mkDefault [
               "pomodoro"
+              "battery"
               "wifi"
               "bluetooth"
               "audio"

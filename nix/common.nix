@@ -47,7 +47,7 @@ in {
   ];
 
   config = mkIf cfg.enable {
-    environment.systemPackages = [cfg.quickshell.package];
+    environment.systemPackages = [cfg.quickshell.package pkgs.upower];
     systemd.user.services.merremia = mkIf cfg.systemd.enable {
       enable = true;
 

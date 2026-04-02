@@ -16,7 +16,8 @@ Singleton {
     "workspaces": wsComponent,
     "wifi": wifiComponent,
     "systemMonitor": smComponent,
-    "pomodoro": pomComponent
+    "pomodoro": pomComponent,
+    "battery": batteryComponent,
   }
 
   readonly property Component audioComponent: Component {
@@ -42,6 +43,9 @@ Singleton {
   }
   readonly property Component pomComponent: Component {
     Pomodoro {}
+  }
+  readonly property Component batteryComponent: Component {
+    Battery {}
   }
 
 
