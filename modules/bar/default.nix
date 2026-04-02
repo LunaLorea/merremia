@@ -12,6 +12,10 @@
     types
     ;
 in {
+  imports = [
+    ./widgets/battery.nix
+  ];
+
   options.merremia.modules.bar = {
     enable = mkOption {
       description = "Enable the bar module.";
@@ -140,6 +144,11 @@ in {
         "monitors": {
           ${lib.strings.concatStringsSep "\n    " (lib.mapAttrsToList mkMonitorConfig cfg.monitors)}
         },
+        "widgets": {
+          "battery": {
+            ${cfg.widgets.battery.configString}
+          }
+        }
       '';
     };
   };
