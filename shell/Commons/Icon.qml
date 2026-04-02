@@ -20,6 +20,7 @@ Singleton {
 
     readonly property var icons: {
         "placeholder": "󱗽",
+        "trash": "󰩺",
         "stop": "󰓛",
         "refresh": "󰑐",
         "close": "󰅖",
