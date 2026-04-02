@@ -13,19 +13,28 @@ Singleton {
     property UPowerDevice displayDevice: UPower.displayDevice
 
     property string template: Config.bar.widgets.battery.template
-    property string displayString: template.replace("$icon", statusIcon).replace("$percent", percentage)
+    property string tooltipTemplate: Config.bar.widgets.battery.tooltipTemplate
+    property string displayString: replaceTemplateVars(template)
+    property string tooltipString: replaceTemplateVars(tooltipTemplate)
     property string percentage: batteryPercentage > -1 ? (batteryPercentage) : "?"
     property string statusIcon: Icon.get(getStatusIcon(batteryPercentage))
+    property string chargingString: UPowerDeviceState.toString(displayDevice.state)
+    property string timeString: secondsToString(charging ? timeToFull : timeToEmpty)
+    property string time: (timeString == "00:00") ? "-" : timeString
+    property string timeState: charging ? "full" : "empty"
     property color statusColor: batteryPercentage * 100 <= 20 ? Colors.accOrange : Colors.fgPrimary
     property int sleepDuration: 100
 
     property bool hasBattery: displayDevice.isLaptopBattery
-    property bool charging: (["PendingCharge", "Charging", "Fully Charged"].indexOf(UPowerDeviceState.toString(displayDevice.state)) > -1)
+    property bool charging: (["PendingCharge", "Charging", "Fully Charged"].indexOf(chargingString) > -1)
     property real health: displayDevice.healthPercentage
-    property real timeToEmpty: displayDevice.timeToEmpty
-    property real timeToFull: displayDevice.timeToFull
+    property string timeToEmpty: displayDevice.timeToEmpty
+    property string timeToFull: displayDevice.timeToFull
     property real batteryPercentage: 0.0 + Math.floor(displayDevice.percentage * 100)
 
+    function replaceTemplateVars(template) {
+        return template.replace("$icon", statusIcon).replace("$percent", percentage).replace("$state", chargingString).replace("$health", health).replace("$timeState", timeState).replace("$time", time);
+    }
     function getStatusIcon(batteryPercentage) {
         if (batteryPercentage < 0) {
             return "battery-error";
@@ -60,5 +69,23 @@ Singleton {
         default:
             return "battery-error";
         }
+    }
+    function secondsToString(seconds) {
+        var numhours = Math.floor(seconds / 3600);
+        var numminutes = Math.floor((seconds % 3600) / 60);
+
+        if (numhours <= 0) {
+            numhours = "00";
+        } else if (numhours < 10) {
+            numhours = "0" + numhours;
+        }
+
+        if (numminutes <= 0) {
+            numminutes = "00";
+        } else if (numminutes < 10) {
+            numminutes = "0" + numminutes;
+        }
+
+        return numhours + ":" + numminutes;
     }
 }

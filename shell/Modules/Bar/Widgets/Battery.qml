@@ -10,7 +10,7 @@ NButton {
     property real scaling: 1
     property ShellScreen screen
 
-    tooltipText: "" + BatteryService.percentage
+    tooltipText: BatteryService.tooltipString
     //baseSize: Style.capsuleHeight * scaling
     text: BatteryService.displayString
     textColor: BatteryService.statusColor
