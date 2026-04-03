@@ -6,42 +6,44 @@ import qs.Services
 import qs.Widgets
 
 RowLayout {
-  id: root
+    id: root
 
-  property real from: 0
-  property real to: 1
-  property real value: 0
-  property real stepSize: 0.01
-  property var cutoutColor: Colors.mSurface
-  property bool snapAlways: true
-  property real heightRatio: 0.7
-  property string text: ""
+    property real from: 0
+    property real to: 1
+    property real value: 0
+    property real stepSize: 0.01
+    property var cutoutColor: Colors.bgPrimary
+    property bool snapAlways: true
+    property real heightRatio: 0.7
+    property string text: ""
 
-  // Signals
-  signal moved(real value)
-  signal pressedChanged(bool pressed, real value)
+    // Signals
+    signal moved(real value)
+    signal pressedChanged(bool pressed, real value)
 
-  spacing: Style.marginL * scaling
+    spacing: Style.marginL * scaling
 
-  NSlider {
-    id: slider
-    Layout.fillWidth: true
-    from: root.from
-    to: root.to
-    value: root.value
-    stepSize: root.stepSize
-    cutoutColor: root.cutoutColor
-    snapAlways: root.snapAlways
-    heightRatio: root.heightRatio
-    onMoved: root.moved(value)
-    onPressedChanged: root.pressedChanged(pressed, value)
-  }
+    NSlider {
+        id: slider
+        Layout.fillWidth: true
+        from: root.from
+        to: root.to
+        value: root.value
+        stepSize: root.stepSize
+        cutoutColor: root.cutoutColor
+        snapAlways: root.snapAlways
+        heightRatio: root.heightRatio
+        onMoved: {
+            root.moved(value);
+        }
+        onPressedChanged: root.pressedChanged(pressed, value)
+    }
 
-  NText {
-    visible: root.text !== ""
-    text: root.text
-    Layout.alignment: Qt.AlignVCenter
-    Layout.preferredWidth: 45 * scaling
-    horizontalAlignment: Text.AlignRight
-  }
+    NText {
+        visible: root.text !== ""
+        text: root.text
+        Layout.alignment: Qt.AlignVCenter
+        Layout.preferredWidth: 45 * scaling
+        horizontalAlignment: Text.AlignRight
+    }
 }
