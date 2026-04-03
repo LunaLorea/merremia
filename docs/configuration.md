@@ -1,7 +1,14 @@
 # Merremia Configuration
-Here you can find the most importent options. A website with searchable options is planned but untill then you can find them in [/nix](nix), [/configuration](configuration) and [/modules](modules) respectively.
+
+Here you can find the most importent options. A website with searchable options
+is planned but untill then you can find them in [/nix](nix),
+[/configuration](configuration) and [/modules](modules) respectively.
+
 ## Monitors
-Currently the only global monitor option available is scale. Use "\*" as the monitor name to apply option globally.
+
+Currently the only global monitor option available is scale. Use "\*" as the
+monitor name to apply option globally.
+
 ```nix
 merremia.config.monitors = {
   "<output name>" = {
@@ -9,11 +16,16 @@ merremia.config.monitors = {
   };
 };
 ```
+
 ## Styling
+
 ### Color Themes
-Merremia follows the Base16 theming standard. You can find the native themes in Base16 format [here](colorschemes).
+
+Merremia follows the Base16 theming standard. You can find the native themes in
+Base16 format [here](colorschemes).
 
 The colorscheme is built as such:
+
 ```nix
 merremia.config.colors = {
   colortheme = {
@@ -42,35 +54,57 @@ merremia.config.colors = {
   };
 };
 ```
-Import a color scheme that you already have in your nix config (eg. Stylix/nix-colors) using the fromAttrs import function
+
+Import a color scheme that you already have in your nix config (eg.
+Stylix/nix-colors) using the fromAttrs import function
+
 ```nix
 merremia.config.colors = {
   colortheme = merremia.lib.importBase16.fromAttrs config.lib.stylix.colors; # Base16 Attrs
 };
 ```
-You can also import a Base16 file using the fromFile library function. If you have the yaml code as a string use fromStr instead.
+
+You can also import a Base16 file using the fromFile library function. If you
+have the yaml code as a string use fromStr instead.
+
 ```nix
 merremia.config.colors = {
   colortheme = merremia.lib.importBase16.fromFile <path>; # yaml file
 };
 ```
-Or choose a native color theme. Available themes are "merremia-dark" (default) and "merremia-light".
+
+Or choose a native color theme. Available themes are "merremia-dark" (default)
+and "merremia-light".
+
 ```nix
 merremia.config.colors = {
   colortheme = merremia.config.colors.themes."<theme name>";
 };
 ```
+
 For more details consult the options in [colors.nix](configuration/colors.nix)
 
 ## Modules
-Merremia is composed of different modules which in turn have general and monitor specific configs. The most important ones are listed here.
+
+Merremia is composed of different modules which in turn have general and monitor
+specific configs. The most important ones are listed here.
+
 ### Bar
-Enable the bar module, default is __true__. 
+
+Enable the bar module, default is **true**.
+
 ```nix
 merremia.modules.bar.enable = true;
 ```
+
 #### Global options
-The bar is split into three sections, left - center - right, which are composed of the widgets diplayed inside them. You can change the background opacity of the sections of the bar or the entire bar. Default is bar __opaque__ and sections __transparent__. This is usefull if you don't want a single continuous bar.
+
+The bar is split into three sections, left - center - right, which are composed
+of the widgets diplayed inside them. You can change the background opacity of
+the sections of the bar or the entire bar. Default is bar **opaque** and
+sections **transparent**. This is usefull if you don't want a single continuous
+bar.
+
 ```nix
 merremia.modules.bar.style = {
   backgroundOpacity = {
@@ -79,15 +113,22 @@ merremia.modules.bar.style = {
   };
 };
 ```
-You can also choose if you want the bar to be floating or not, default is __false__.
+
+You can also choose if you want the bar to be floating or not, default is
+**false**.
+
 ```nix
 merremia.modules.bar.style = {
   floating = false;
 };
 ```
+
 #### Monitor specific options
-These options are specific to the monitor you specify, if you want to change them globally, choose output name "\*".
-You can enable and set the position of the bar here.
+
+These options are specific to the monitor you specify, if you want to change
+them globally, choose output name "\*". You can enable and set the position of
+the bar here.
+
 ```nix
 merremia.modules.bar.monitors = {
   "<output name>" = {
@@ -96,7 +137,9 @@ merremia.modules.bar.monitors = {
   };
 };
 ```
+
 You can also choose which widgets to display in which section.
+
 ```nix
 merremia.modules.bar.monitors = {
   "<output name>" = {
@@ -119,7 +162,23 @@ merremia.modules.bar.monitors = {
   };
 };
 ```
+
+#### Widget Options
+
+**Battery**
+
+```nix
+merremia.modules.bar.widgets.battery = {
+    enable = true; # Enables the upower deamon needed for this widget to work. defaults to true.
+    template = "{icon} {percent}%"; # Template string for the widget content.
+    tooltipTemplate = "Charge: {percent}%\n{state}\nTime to {timeState}: {time}";
+```
+
+For a full list of supported variables see
+[battery.nix](modules/bar/widgets/battery.nix).
+
 #### Example bar config
+
 ```nix
 merremia.modules.bar = {
   style.floating = true;
@@ -137,4 +196,3 @@ merremia.modules.bar = {
   };
 };
 ```
-

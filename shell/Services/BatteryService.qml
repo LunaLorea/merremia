@@ -14,16 +14,24 @@ Singleton {
 
     property string template: Config.bar.widgets.battery.template
     property string tooltipTemplate: Config.bar.widgets.battery.tooltipTemplate
-    property string displayString: replaceTemplateVars(template)
-    property string tooltipString: replaceTemplateVars(tooltipTemplate)
+    property string displayString: format(template)
+    property string tooltipString: format(tooltipTemplate)
     property string percentage: batteryPercentage > -1 ? (batteryPercentage) : "?"
     property string statusIcon: Icon.get(getStatusIcon(batteryPercentage))
     property string chargingString: UPowerDeviceState.toString(displayDevice.state)
     property string timeString: secondsToString(charging ? timeToFull : timeToEmpty)
-    property string time: (timeString == "00:00") ? "-" : timeString
+    property string time: (timeString == "00:00") ? null : timeString
     property string timeState: charging ? "full" : "empty"
     property color statusColor: batteryPercentage * 100 <= 20 ? Colors.accOrange : Colors.fgPrimary
     property int sleepDuration: 100
+    property var data: {
+        "icon": root.statusIcon,
+        "time": root.time,
+        "timeState": root.timeState,
+        "percent": root.percentage,
+        "state": root.chargingString,
+        "health": root.health
+    }
 
     property bool hasBattery: displayDevice.isLaptopBattery
     property bool charging: (["PendingCharge", "Charging", "Fully Charged"].indexOf(chargingString) > -1)
@@ -34,6 +42,16 @@ Singleton {
 
     function replaceTemplateVars(template) {
         return template.replace("$icon", statusIcon).replace("$percent", percentage).replace("$state", chargingString).replace("$health", health).replace("$timeState", timeState).replace("$time", time);
+    }
+    function format(template) {
+        let data = root.data;
+        let result = template.replace(/{\s*(\w+?)\s*}/g, (_, key) => {
+            if (data[key] != undefined) {
+                return data[key];
+            }
+            return `{${key}}`;
+        });
+        return result;
     }
     function getStatusIcon(batteryPercentage) {
         if (batteryPercentage < 0) {

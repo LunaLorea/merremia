@@ -19,13 +19,13 @@ in {
       type = types.bool;
     };
     template = mkOption {
-      description = "A string describing the way the battery status is displayed. Possible variables are: $percent, $icon, $state, $time, $timeState and $health.";
-      default = "$icon $percent%";
+      description = "A string describing the way the battery status is displayed. Possible variables are: {percent}, {icon}, {state}, {time}, {timeState} and {health}.";
+      default = "{icon} {percent}%";
       type = types.str;
     };
     tooltipTemplate = mkOption {
-      description = "A string describing the way the battery tooltip is displayed. Possible variables are: $percent, $icon, $state, $time, $timeState and $health.";
-      default = "Charge: $percent%\n$state\nTime to $timeState: $time";
+      description = "A string describing the way the battery tooltip is displayed. Possible variables are: {percent}, {icon}, {state}, {time}, {timeState} and {health}.";
+      default = "Charge: {percent}%\n{state}\nTime to {timeState}: {time}";
       type = types.str;
     };
     configString = mkOption {
