@@ -8,34 +8,76 @@ import qs.Services
 import qs.Widgets
 
 NPanel {
-  id: root
+    id: root
 
-  Component.onCompleted: Logger.log(scaling)
-  panelKeyboardFocus: true
+    // USE GRIDLAYOUT TO ACCOMPLISH GRID
 
-  panelContent: Rectangle {
-    id: content
+    Component.onCompleted: Logger.log(scaling)
+    panelKeyboardFocus: true
 
-    anchors.fill: parent
-    property real cardSpacing: Style.marginL * scaling
+    panelContent: Rectangle {
+        id: content
 
-    // Layout content
-    ColumnLayout {
-      id: layout
-      x: content.cardSpacing
-      y: content.cardSpacing
-      anchors.left: parent.left
-      anchors.right: parent.right
-      anchors.margins: cardSpacing
-      spacing: content.cardSpacing
+        color: Colors.transparent
 
+        anchors.fill: parent
+        property real cardSpacing: Style.marginL * scaling
 
-      ProfileCard {
-        scaling: root.scaling
-        Layout.fillWidth: true
-        Layout.preferredHeight: 64 * scaling
-      }
+        // Layout content
+        GridLayout {
+            id: layout
+            x: content.cardSpacing
+            y: content.cardSpacing
+            anchors.fill: parent
+            anchors.margins: cardSpacing
+            anchors.horizontalCenter: parent.horizontalCenter
+            columnSpacing: content.cardSpacing
+            rowSpacing: content.cardSpacing
+            columns: 4
+            rows: 6
 
+            ProfileCard {
+                scaling: root.scaling
+                Layout.fillWidth: true
+                Layout.preferredHeight: 50
+                Layout.columnSpan: 4
+            }
+            ProfileCard {
+                scaling: root.scaling
+                Layout.fillWidth: true
+                Layout.preferredHeight: 50
+                Layout.columnSpan: 4
+            }
+            ProfileCard {
+                scaling: root.scaling
+                Layout.fillWidth: true
+                Layout.preferredHeight: 50
+                Layout.columnSpan: 4
+            }
+            ProfileCard {
+                scaling: root.scaling
+                Layout.fillWidth: true
+                Layout.preferredHeight: 50
+                Layout.columnSpan: 4
+            }
+            ProfileCard {
+                scaling: root.scaling
+                Layout.fillWidth: true
+                Layout.preferredHeight: 50
+                Layout.columnSpan: 4
+            }
+            ProfileCard {
+                scaling: root.scaling
+                Layout.fillWidth: true
+                Layout.preferredHeight: 50
+                Layout.columnSpan: 4
+            }
+            ProfileCard {
+                scaling: root.scaling
+                Layout.fillWidth: true
+                Layout.preferredHeight: 50
+                Layout.columnSpan: 4
+            }
+        }
     }
-  }
 }

@@ -10,94 +10,84 @@ import qs.Services
 import qs.Widgets
 
 NBox {
-  id: root
+    id: root
 
-  property string uptimeText: "--"
-  property real scaling: 1
+    property string uptimeText: "--"
+    property real scaling: 1
 
-  RowLayout {
-    id: content
-    anchors {
-      left: parent.left
-      right: parent.right
-      top: parent.top
-      margins: Style.marginM * scaling
-    }
-    spacing: Style.marginS * scaling
-
-    NText {
-      text: Settings.userName + "@" + Settings.hostName
-      color: Colors.mOnSurface
-      Layout.fillWidth: true
+    function format(template) {
+        let result = template.replace(/{\s*(\w+?)\s*}/g, (_, key) => {
+            let str = Quickshell.env(key);
+            if (str != "" && str != "null") {
+                return str;
+            }
+            return `{{key}}`;
+        });
+        return result;
     }
 
+    RowLayout {
+        id: content
+        anchors {
+            left: parent.left
+            right: parent.right
+            top: parent.top
+            bottom: parent.bottom
+            margins: Style.marginM * scaling
+        }
+        spacing: Style.marginS * scaling
 
-    NIconButton {
-      id: shutdown
+        NText {
+            text: root.format(Config.template)
+            Layout.fillWidth: true
+        }
 
-      property real scaling: 1.0
+        NIconButton {
+            id: shutdown
 
-      tooltipText: "shutdown"
-      baseSize: Style.capsuleHeight * scaling
-      colorBg: Colors.mSurfaceVariant
-      border {
-        width: Style.borderS * scaling
-        color: Qt.darker(Colors.mOnSurfaceVariant)
-      }
-      icon: "shutdown"
-      onClicked: Quickshell.execDetached(["shutdown", "-h", "now"])
+            property real scaling: 1.0
+
+            tooltipText: "shutdown"
+            baseSize: Style.capsuleHeight * scaling
+            icon: "shutdown"
+            onClicked: Quickshell.execDetached(["shutdown", "-h", "now"])
+        }
+        NIconButton {
+            id: reboot
+
+            property real scaling: 1.0
+
+            tooltipText: "reboot"
+            baseSize: Style.capsuleHeight * scaling
+            icon: "reboot"
+            onClicked: Quickshell.execDetached(["reboot"])
+        }
+        NIconButton {
+            id: lock
+
+            property real scaling: 1.0
+
+            tooltipText: "lock with swaylock"
+            baseSize: Style.capsuleHeight * scaling
+            icon: "lock"
+            onClicked: function () {
+                PanelService.closeAllPanels();
+                Quickshell.execDetached(["lock"]);
+            }
+        }
+        NIconButton {
+            id: hibernate
+
+            property real scaling: 1.0
+
+            tooltipText: "hibernate"
+            baseSize: Style.capsuleHeight * scaling
+            icon: "hibernate"
+            onClicked: function () {
+                PanelService.closeAllPanels();
+                Quickshell.execDetached(["systemctl", "hybrid-sleep"]);
+                Quickshell.execDetached(["lock"]);
+            }
+        }
     }
-    NIconButton {
-      id: reboot
-
-      property real scaling: 1.0
-
-      tooltipText: "reboot"
-      baseSize: Style.capsuleHeight * scaling
-      colorBg: Colors.mSurfaceVariant
-      border {
-        width: Style.borderS * scaling
-        color: Qt.darker(Colors.mOnSurfaceVariant)
-      }
-      icon: "reboot"
-      onClicked: Quickshell.execDetached(["reboot"])
-    }
-    NIconButton {
-      id:  lock
-
-      property real scaling: 1.0
-
-      tooltipText: "lock with swaylock"
-      baseSize: Style.capsuleHeight * scaling
-      colorBg: Colors.mSurfaceVariant
-      border {
-        width: Style.borderS * scaling
-        color: Qt.darker(Colors.mOnSurfaceVariant)
-      }
-      icon: "lock"
-      onClicked: function() {
-        PanelService.closeAllPanels()
-        Quickshell.execDetached(["lock"])
-      }
-    }
-    NIconButton {
-      id: hibernate
-
-      property real scaling: 1.0
-
-      tooltipText: "hibernate"
-      baseSize: Style.capsuleHeight * scaling
-      colorBg: Colors.mSurfaceVariant
-      border {
-        width: Style.borderS * scaling
-        color: Qt.darker(Colors.mOnSurfaceVariant)
-      }
-      icon: "hibernate"
-      onClicked: function() {
-        PanelService.closeAllPanels()
-        Quickshell.execDetached(["systemctl", "hybrid-sleep" ])
-        Quickshell.execDetached(["lock"])
-      }
-    }
-  }
 }
