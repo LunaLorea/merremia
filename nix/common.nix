@@ -66,7 +66,7 @@ in {
         Restart = "on-failure";
       };
 
-      reloadIfChanged = true;
+      restartIfChanged = true;
     };
   };
 }
