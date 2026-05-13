@@ -136,13 +136,12 @@ Loader {
         PanelWindow {
             id: panelWindow
 
-            readonly property string barPosition: Settings.monitors[0].barPosition
+            readonly property string barPosition: Config.monitors[0].barPosition
             readonly property bool barIsVisible: true
 
             Component.onCompleted: {
                 Logger.log("NPanel", "Opened", root.objectName, "on Screen", screen.name);
                 dimmingOpacity = 0; //Style.opacityHeavy
-                Logger.log("NPanel", "hasOpenedPanel: ", PanelService.hasOpenedPanel);
             }
 
             Connections {
@@ -245,7 +244,7 @@ Loader {
                 scale: root.scaleValue
                 opacity: root.isMasked ? 0 : root.opacityValue
                 x: isDragged ? manualX : calculatedX
-                y: (isDragged ? manualY : calculatedY) + (Settings.bar.floating ? Style.marginS : 0)
+                y: (isDragged ? manualY : calculatedY) + (Config.bar.floating ? Style.marginS : 0)
 
                 // ---------------------------------------------
                 // Does not account for corners are they are negligible and helps keep the code clean.

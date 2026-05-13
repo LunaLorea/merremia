@@ -9,63 +9,62 @@ import qs.Modules.Bar.Widgets
 import qs.Modules.Bar
 
 Item {
-  id: root
+    id: root
 
-  property string position: "middle"
-  property var widgets
-  property ShellScreen screen
-  property real scaling: ScalingService.getScreenScale(screen)
-  Component.onCompleted: Logger.log("widget", widgets)
+    property string position: "middle"
+    property var widgets
+    property ShellScreen screen
+    property real scaling: ScalingService.getScreenScale(screen)
+    Component.onCompleted: Logger.log("widget", widgets)
 
-  Rectangle {
-    anchors.fill: parent
-    opacity: Settings.bar.backgroundOpacity.section
-    color: (widgets.width > 0) ? Colors.bgSecondary : Colors.transparent
-    radius: Settings.bar.floating ? Style.radiusXXS : 0
-  }
+    Rectangle {
+        anchors.fill: parent
+        opacity: Config.bar.backgroundOpacity.section
+        color: (widgets.width > 0) ? Colors.bgSecondary : Colors.transparent
+        radius: Config.bar.floating ? Style.radiusXXS : 0
+    }
 
-  implicitWidth: widgets.width + (Style.marginM * 2 * scaling)
-  implicitHeight: Style.barHeight * scaling
-
-
-  anchors {
-    left: (position == "left") ? parent.left : undefined
-    right: (position == "right") ? parent.right : undefined
-    horizontalCenter: (position == "middle") ? parent.horizontalCenter : undefined
-  }
-
-  // Widgets
-  RowLayout {
-    id: widgets
-    //spacing: Style.marginS * scaling
+    implicitWidth: widgets.width + (Style.marginM * 2 * scaling)
+    implicitHeight: Style.barHeight * scaling
 
     anchors {
-      centerIn: parent
+        left: (position == "left") ? parent.left : undefined
+        right: (position == "right") ? parent.right : undefined
+        horizontalCenter: (position == "middle") ? parent.horizontalCenter : undefined
     }
 
-    Repeater {
+    // Widgets
+    RowLayout {
+        id: widgets
+        //spacing: Style.marginS * scaling
 
-      // Loading Widgets from Settings
-      model: root.widgets
+        anchors {
+            centerIn: parent
+        }
 
-      delegate: RowLayout {
-        spacing: Style.marginS * scaling
-        Rectangle {
-          visible: (model.index > 0) && (Settings.bar.backgroundOpacity.widgetSeparator > 0)
-          width: 2
-          height: Style.capsuleHeight * scaling
-          color: Colors.mOutline
-          opacity: Settings.bar.backgroundOpacity.widgetSeparator
+        Repeater {
+
+            // Loading Widgets from Config
+            model: root.widgets
+
+            delegate: RowLayout {
+                spacing: Style.marginS * scaling
+                Rectangle {
+                    visible: (model.index > 0) && (Config.bar.backgroundOpacity.widgetSeparator > 0)
+                    width: 2
+                    height: Style.capsuleHeight * scaling
+                    color: Colors.mOutline
+                    opacity: Config.bar.backgroundOpacity.widgetSeparator
+                }
+                BarWidgetLoader {
+                    widgetId: (modelData !== undefined ? modelData : "")
+                    widgetProps: {
+                        "screen": root.screen || null,
+                        "scaling": root.scaling
+                    }
+                    Layout.alignment: Qt.AlignHCenter
+                }
+            }
         }
-        BarWidgetLoader {
-          widgetId: (modelData !== undefined ? modelData : "")
-          widgetProps: {
-            "screen": root.screen || null,
-            "scaling": root.scaling,
-          }
-          Layout.alignment: Qt.AlignHCenter
-        }
-      }
     }
-  }
 }

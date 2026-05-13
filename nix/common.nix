@@ -5,7 +5,6 @@
   ...
 }: let
   cfg = config.merremia;
-  build = config.merremia.packages;
   inherit
     (lib)
     mkIf
@@ -21,6 +20,10 @@ in {
         default = pkgs.quickshell;
         description = "The quickshell package used to run the Merremia shell";
       };
+    };
+    package = mkOption {
+      type = lib.types.package;
+      description = "The merremia package to use.";
     };
     systemd = {
       enable = mkEnableOption "Merremia systemd service";
@@ -59,7 +62,7 @@ in {
 
       serviceConfig = {
         Type = "simple";
-        ExecStart = (lib.getExe cfg.quickshell.package) + " -p ${build}/shell";
+        ExecStart = (lib.getExe cfg.quickshell.package) + " -p ${config.merremia.package}/bin";
         Restart = "on-failure";
       };
 

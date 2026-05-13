@@ -27,7 +27,6 @@ Variants {
             visible: !isHidden || windowVisible || !Config.bar.autoHide.enable || PanelService.hasOpenedPanel
 
             WlrLayershell.exclusionMode: (Config.bar.autoHide.enable && !Config.bar.autoHide.takeupSpace) ? ExclusionMode.Ignore : ExclusionMode.Auto
-
             anchors {
                 bottom: (barPosition == "bottom")
                 top: (barPosition == "top")
@@ -127,7 +126,7 @@ Variants {
                         Rectangle {
                             anchors.fill: parent
                             color: Colors.bgSecondary
-                            opacity: Settings.bar.backgroundOpacity.bar
+                            opacity: Config.bar.backgroundOpacity.bar
                         }
 
                         anchors {

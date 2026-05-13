@@ -1,4 +1,4 @@
-{pkgs}: let
+{pkgs, ...}: let
   shell = ../../shell;
 in
   pkgs.stdenvNoCC.mkDerivation {
