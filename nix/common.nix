@@ -5,10 +5,7 @@
   ...
 }: let
   cfg = config.merremia;
-  build = import ./build.nix {
-    runCommandLocal = pkgs.runCommandLocal;
-    merremia = config.merremia;
-  };
+  build = config.merremia.packages;
   inherit
     (lib)
     mkIf
