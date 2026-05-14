@@ -18,7 +18,7 @@
       system: let
         pkgs = nixpkgs.legacyPackages.${system};
       in {
-        default = import ./nix/build/merremia.nix {
+        default = import ./merremia/package.nix {
           inherit pkgs;
           lib = pkgs.lib;
         };
@@ -31,7 +31,21 @@
         pkgs,
         ...
       }: {
-        imports = [./nix/nixos.nix];
+        imports = [./nix/nixos-module.nix];
+        merremia.package =
+          lib.mkDefault
+          self.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      };
+      default = Merremia;
+    };
+
+    homeModules = rec {
+      Merremia = {
+        lib,
+        pkgs,
+        ...
+      }: {
+        imports = [./nix/home-module.nix];
         merremia.package =
           lib.mkDefault
           self.packages.${pkgs.stdenv.hostPlatform.system}.default;

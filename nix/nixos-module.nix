@@ -1,0 +1,35 @@
+{
+  pkgs,
+  lib,
+  config,
+  ...
+}: let
+  cfg = config.merremia;
+  inherit
+    (lib)
+    mkIf
+    ;
+in {
+  imports = [./common.nix];
+  environment.systemPackages = [cfg.quickshell.package];
+  systemd.user.services.merremia = mkIf cfg.systemd.enable {
+    enable = true;
+
+    description = "merremia shell";
+    documentation = ["https://codeberg.org/lunalore/Merremia"];
+    after = [cfg.systemd.target];
+    wantedBy = [cfg.systemd.target];
+
+    path = [
+      pkgs.networkmanager
+    ];
+
+    serviceConfig = {
+      Type = "simple";
+      ExecStart = (lib.getExe cfg.quickshell.package) + " -p ${config.merremia.package}/bin";
+      Restart = "on-failure";
+    };
+
+    restartIfChanged = true;
+  };
+}
