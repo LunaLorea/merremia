@@ -203,7 +203,7 @@ NPanel {
                                 // Add opacity for operations in progress
                                 opacity: (NetworkService.disconnectingFrom === modelData.ssid || NetworkService.forgettingNetwork === modelData.ssid) ? 0.6 : 1.0
 
-                                color: modelData.connected ? Qt.rgba(Colors.fgPrimary.r, Colors.fgPrimary.g, Colors.fgPrimary.b, 0.05) : Colors.bgTertiary
+                                color: modelData.connected ? Colors.bgSelection : Colors.bgSecondary
                                 border.width: Math.max(1, Style.borderS)
                                 border.color: modelData.connected ? Colors.fgPrimary : Colors.fgTertiary
 
@@ -278,7 +278,7 @@ NPanel {
                                                 // Update the status badges area (around line 237)
                                                 Rectangle {
                                                     visible: modelData.connected && NetworkService.disconnectingFrom !== modelData.ssid
-                                                    color: Colors.bgTertiary
+                                                    color: Colors.bgPrimary
                                                     radius: height * 0.5
                                                     width: connectedText.implicitWidth + (Style.marginS * 2)
                                                     height: connectedText.implicitHeight + (Style.marginXXS * 2)
