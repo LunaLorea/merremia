@@ -24,7 +24,7 @@ Variants {
 
             property bool isHidden: Config.bar.autoHide.enable
             property bool windowVisible: !Config.bar.autoHide.enable
-            visible: !isHidden || windowVisible
+            visible: !isHidden || windowVisible || !Config.autoHide.enable
 
             WlrLayershell.exclusionMode: (Config.bar.autoHide.enable && !Config.bar.autoHide.takeupSpace) ? ExclusionMode.Ignore : ExclusionMode.Auto
 
@@ -79,7 +79,7 @@ Variants {
                     anchors.fill: parent
                     clip: true
 
-                    opacity: bar.isHidden ? 0 : 1
+                    opacity: (bar.isHidden && Config.autoHide.enable) ? 0 : 1
                     Behavior on opacity {
                         enabled: Config.bar.autoHide.enable
                         NumberAnimation {
