@@ -23,7 +23,7 @@ NIconButton {
         return (AudioService.volume <= Number.EPSILON) ? "volume-zero" : (AudioService.volume <= 0.5) ? "volume-low" : "volume-high";
     }
 
-    tooltipText: "Scroll to change Volume click to mute\nrightclick to open audio Panel\nmiddle click to open pwvucontroll\nVolume: "
+    tooltipText: "Open Audio Panel"
     baseSize: Style.capsuleHeight * scaling
     icon: getIcon()
 

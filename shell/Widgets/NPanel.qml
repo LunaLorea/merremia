@@ -207,6 +207,7 @@ Loader {
                 }
 
                 NBackground {
+                    anchors.fill: parent
                     color: Colors.bgPrimary
                 }
                 color: Colors.transparent

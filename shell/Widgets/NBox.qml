@@ -5,15 +5,13 @@ import qs.Services
 
 // Rounded group container using the variant surface color.
 // To be used in side panels and settings panes to group fields or buttons.
-Rectangle {
-  id: root
+NBackground {
+    id: root
+    property bool highlighted: false
 
-  implicitWidth: childrenRect.width
-  implicitHeight: childrenRect.height
-
-  color: Colors.mSurfaceVariant
-  radius: Style.radiusXS
-  border.color: Colors.mOutline
-  border.width: Math.max(1, Style.borderS * scaling)
-  clip: true
+    color: highlighted ? Colors.bgHighlight : Colors.bgSecondary
+    radius: Style.radiusXS
+    border.color: Colors.fgTertiary
+    border.width: Math.max(1, Style.borderS * scaling)
+    clip: true
 }

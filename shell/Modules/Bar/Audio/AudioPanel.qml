@@ -157,13 +157,12 @@ NPanel {
                                         Repeater {
                                             id: sinkRepeater
                                             model: AudioService.sinks
-                                            Rectangle {
+                                            NBox {
                                                 property bool selected: AudioService.sink?.id === modelData.id
+                                                highlighted: selected
                                                 Layout.fillWidth: true
                                                 Layout.preferredHeight: deviceLayout.implicitHeight + (Style.marginM * scaling * 2)
-                                                color: selected ? Colors.bgPrimary : Colors.bgSecondary
                                                 border.width: Math.max(1, Style.borderS * scaling)
-                                                border.color: Colors.bgTertiary
                                                 radius: Style.radiusM * scaling
 
                                                 Component.onCompleted: Logger.log("SinkInfo", JSON.stringify(modelData))
@@ -249,14 +248,13 @@ NPanel {
                                         Repeater {
                                             model: AudioService.sources
                                             //Layout.fillWidth: true
-                                            Rectangle {
+                                            NBox {
 
                                                 property bool selected: AudioService.source?.id === modelData.id
                                                 Layout.fillWidth: true
+                                                highlighted: selected
                                                 Layout.preferredHeight: deviceLayout.implicitHeight + (Style.marginM * scaling * 2)
-                                                color: selected ? Colors.bgPrimary : Colors.bgSecondary
                                                 border.width: Math.max(1, Style.borderS * scaling)
-                                                border.color: Colors.bgTertiary
                                                 radius: Style.radiusM * scaling
 
                                                 Component.onCompleted: Logger.log("SinkInfo", JSON.stringify(modelData))

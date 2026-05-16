@@ -3,14 +3,14 @@ import QtQuick.Layouts
 import "../Commons"
 
 Text {
-  id: root
+    id: root
 
-  property real scaling: 1.0
+    property real scaling: 1.0
 
-  font.pointSize: Style.fontSizeM * scaling
-  font.weight: Style.fontWeightMedium
-  color: Colors.fgSecondary
-  elide: Text.ElideRight
-  wrapMode: Text.NoWrap
-  verticalAlignment: Text.AlignVCenter
+    font.pointSize: Style.fontSizeM * scaling
+    font.weight: Style.fontWeightMedium
+    color: Colors.fgPrimary
+    elide: Text.ElideRight
+    wrapMode: Text.NoWrap
+    verticalAlignment: Text.AlignVCenter
 }

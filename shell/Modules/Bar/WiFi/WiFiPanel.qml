@@ -195,15 +195,15 @@ NPanel {
                                 });
                             }
 
-                            Rectangle {
+                            NBox {
                                 Layout.fillWidth: true
                                 implicitHeight: netColumn.implicitHeight + (Style.marginM * 2)
-                                radius: Style.radiusM
+
+                                highlighted: modelData.connected
 
                                 // Add opacity for operations in progress
                                 opacity: (NetworkService.disconnectingFrom === modelData.ssid || NetworkService.forgettingNetwork === modelData.ssid) ? 0.6 : 1.0
 
-                                color: modelData.connected ? Colors.bgSelection : Colors.bgSecondary
                                 border.width: Math.max(1, Style.borderS)
                                 border.color: modelData.connected ? Colors.fgPrimary : Colors.fgTertiary
 
