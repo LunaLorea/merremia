@@ -40,16 +40,13 @@ Singleton {
     property string timeToFull: displayDevice.timeToFull
     property real batteryPercentage: 0.0 + Math.floor(displayDevice.percentage * 100)
 
-    function replaceTemplateVars(template) {
-        return template.replace("$icon", statusIcon).replace("$percent", percentage).replace("$state", chargingString).replace("$health", health).replace("$timeState", timeState).replace("$time", time);
-    }
     function format(template) {
         let data = root.data;
         let result = template.replace(/{\s*(\w+?)\s*}/g, (_, key) => {
             if (data[key] != undefined) {
                 return data[key];
             }
-            return `{${key}}`;
+            return `{{key}}`;
         });
         return result;
     }

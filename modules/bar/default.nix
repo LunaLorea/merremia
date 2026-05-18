@@ -14,6 +14,7 @@
 in {
   imports = [
     ./widgets/battery.nix
+    ./widgets/controlCenter
   ];
 
   options.merremia.modules.bar = {
@@ -147,7 +148,10 @@ in {
         "widgets": {
           "battery": {
             ${cfg.widgets.battery.configString}
-          }
+          },
+          "controlCenter": {
+            ${cfg.widgets.controlCenter.configString}
+          },
         }
       '';
     };

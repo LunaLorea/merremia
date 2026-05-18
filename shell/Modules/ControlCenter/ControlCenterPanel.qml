@@ -15,68 +15,50 @@ NPanel {
     Component.onCompleted: Logger.log(scaling)
     panelKeyboardFocus: true
 
+    function gridElement(columns, rows) {
+        let gridWidth = root.implicitWidth;
+        let gridHeight = root.implicitHeight;
+        let gridColumns = 6;
+        let gridRows = 8;
+
+        let cardSpacing = Style.marginL * root.scaling;
+        let cellSize = (gridWidth - (cardSpacing * (1 + gridColumns))) / gridColumns;
+        let width = cellSize * columns + cardSpacing * (columns - 1);
+        let height = cellSize * rows + cardSpacing * (rows - 1);
+        Logger.log("gridElement", width, height);
+        return {
+            width,
+            height
+        };
+    }
+
     panelContent: Rectangle {
         id: content
 
         color: Colors.transparent
 
         anchors.fill: parent
-        property real cardSpacing: Style.marginL * scaling
+        property real cardSpacing: Style.marginL * root.scaling
 
         // Layout content
-        GridLayout {
-            id: layout
-            x: content.cardSpacing
-            y: content.cardSpacing
+        ColumnLayout {
             anchors.fill: parent
-            anchors.margins: cardSpacing
-            anchors.horizontalCenter: parent.horizontalCenter
-            columnSpacing: content.cardSpacing
-            rowSpacing: content.cardSpacing
-            columns: 4
-            rows: 6
-
-            ProfileCard {
-                scaling: root.scaling
+            anchors.margins: content.cardSpacing
+            spacing: content.cardSpacing
+            property real cellSize: 75 * root.scaling
+            Rectangle {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 50
-                Layout.columnSpan: 4
+                Layout.preferredHeight: parent.cellSize
+                border.width: 0
+                color: Colors.transparent
+                ProfileCard {}
             }
-            ProfileCard {
-                scaling: root.scaling
+            Rectangle {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 50
-                Layout.columnSpan: 4
-            }
-            ProfileCard {
-                scaling: root.scaling
-                Layout.fillWidth: true
-                Layout.preferredHeight: 50
-                Layout.columnSpan: 4
-            }
-            ProfileCard {
-                scaling: root.scaling
-                Layout.fillWidth: true
-                Layout.preferredHeight: 50
-                Layout.columnSpan: 4
-            }
-            ProfileCard {
-                scaling: root.scaling
-                Layout.fillWidth: true
-                Layout.preferredHeight: 50
-                Layout.columnSpan: 4
-            }
-            ProfileCard {
-                scaling: root.scaling
-                Layout.fillWidth: true
-                Layout.preferredHeight: 50
-                Layout.columnSpan: 4
-            }
-            ProfileCard {
-                scaling: root.scaling
-                Layout.fillWidth: true
-                Layout.preferredHeight: 50
-                Layout.columnSpan: 4
+                Layout.preferredHeight: parent.cellSize
+                border.width: 0
+                color: Colors.transparent
+                SystemControll {}
             }
         }
     }
