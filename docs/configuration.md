@@ -97,6 +97,16 @@ Enable the bar module, default is **true**.
 merremia.modules.bar.enable = true;
 ```
 
+#### Control Center
+
+#### Profile Card
+
+A string describing the way the profile greeter is displayed. Possible variables
+are {user} and {hostname}.
+
+````nix
+merremia.modules.bar.widgets.controlCenter.widgets.profileCard.template = "{user}@{hostname}";```
+    
 #### Global options
 
 The bar is split into three sections, left - center - right, which are composed
@@ -112,7 +122,7 @@ merremia.modules.bar.style = {
     section = 0.0;
   };
 };
-```
+````
 
 You can also choose if you want the bar to be floating or not, default is
 **false**.

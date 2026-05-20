@@ -12,7 +12,7 @@
 in {
   options.merremia.modules.bar.widgets.controlCenter.widgets.profileCard = {
     template = mkOption {
-      description = "A string describing the way the profile greeter is displayed. Possible variables are any environmental variable available to merremia. eg: {user}";
+      description = "A string describing the way the profile greeter is displayed. Possible variables are {user} and {hostname}.";
       default = "{user}@{hostname}";
       type = types.str;
     };
