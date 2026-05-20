@@ -9,7 +9,6 @@ NBackground {
     property bool highlighted: false
 
     color: highlighted ? Colors.bgHighlight : Colors.bgSecondary
-    anchors.fill: parent
 
     radius: Style.radiusXS
     border.color: Colors.fgTertiary

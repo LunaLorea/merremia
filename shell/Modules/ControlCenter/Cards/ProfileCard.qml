@@ -9,11 +9,12 @@ import qs.Commons
 import qs.Services
 import qs.Widgets
 
-NBox {
+RowLayout {
     id: root
 
     property string uptimeText: "--"
     property real scaling: 1
+    property var panel: null
 
     readonly property var config: Config.bar.widgets.controlCenter.widgets.profileCard
 
@@ -38,18 +39,22 @@ NBox {
         return result;
     }
 
-    RowLayout {
-        id: content
-        anchors {
-            fill: parent
-            leftMargin: Style.marginM * scaling
-        }
-        spacing: Style.marginS * scaling
+    spacing: Style.marginM * scaling
 
-        NText {
-            text: root.format(root.config.template)
-            Layout.fillWidth: true
-            Layout.alignment: Qt.AlignVCenter
+    NText {
+        text: root.format(root.config.template)
+        font.pointSize: Style.fontSizeL * scaling
+        font.weight: Style.fontWeightBold
+        color: Colors.fgPrimary
+        Layout.fillWidth: true
+    }
+
+    NIconButton {
+        icon: "close"
+        tooltipText: "close Panel"
+        baseSize: Style.baseWidgetSize * 0.8 * scaling
+        onClicked: {
+            root.panel.close();
         }
     }
 }

@@ -37,28 +37,39 @@ NPanel {
 
         color: Colors.transparent
 
-        anchors.fill: parent
         property real cardSpacing: Style.marginL * root.scaling
 
-        // Layout content
         ColumnLayout {
-            anchors.fill: parent
-            anchors.margins: content.cardSpacing
-            spacing: content.cardSpacing
-            property real cellSize: 75 * root.scaling
-            Rectangle {
-                Layout.fillWidth: true
-                Layout.preferredHeight: parent.cellSize
-                border.width: 0
-                color: Colors.transparent
-                ProfileCard {}
+            anchors {
+                top: parent.top
+                left: parent.left
+                right: parent.right
             }
-            Rectangle {
+            anchors.margins: content.cardSpacing
+            spacing: Style.marginM * scaling
+            property real cellSize: 75 * root.scaling
+            implicitHeight: childrenRect.height
+
+            ProfileCard {
+                Layout.fillWidth: true
+                panel: root
+            }
+            NDivider {
+                Layout.fillWidth: true
+            }
+
+            RowLayout {
+                id: rowLayout
                 Layout.fillWidth: true
                 Layout.preferredHeight: parent.cellSize
-                border.width: 0
-                color: Colors.transparent
-                SystemControll {}
+                Shortcuts {
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                }
+                SystemControll {
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                }
             }
         }
     }

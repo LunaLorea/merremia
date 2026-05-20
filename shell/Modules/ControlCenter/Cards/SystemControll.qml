@@ -47,8 +47,6 @@ NBox {
         spacing: Style.marginS * scaling
         NIconButton {
             id: shutdown
-            Layout.fillWidth: true
-            Layout.fillHeight: true
 
             tooltipText: "shutdown"
             baseSize: Style.capsuleHeight * scaling
@@ -57,8 +55,6 @@ NBox {
         }
         NIconButton {
             id: reboot
-            Layout.fillWidth: true
-            Layout.fillHeight: true
 
             tooltipText: "reboot"
             baseSize: Style.capsuleHeight * scaling
@@ -67,9 +63,6 @@ NBox {
         }
         NIconButton {
             id: lock
-
-            Layout.fillWidth: true
-            Layout.fillHeight: true
 
             tooltipText: "lock with swaylock"
             baseSize: Style.capsuleHeight * scaling
@@ -81,9 +74,6 @@ NBox {
         }
         NIconButton {
             id: hibernate
-
-            Layout.fillWidth: true
-            Layout.fillHeight: true
 
             tooltipText: "hibernate"
             baseSize: Style.capsuleHeight * scaling
