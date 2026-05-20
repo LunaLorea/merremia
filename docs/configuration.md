@@ -104,9 +104,9 @@ merremia.modules.bar.enable = true;
 A string describing the way the profile greeter is displayed. Possible variables
 are {user} and {hostname}.
 
-````nix
-merremia.modules.bar.widgets.controlCenter.widgets.profileCard.template = "{user}@{hostname}";```
-    
+```nix
+merremia.modules.bar.widgets.controlCenter.widgets.profileCard.template = "{user}@{hostname}";
+```
 #### Global options
 
 #### Auto Hide
