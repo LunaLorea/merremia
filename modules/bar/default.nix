@@ -173,7 +173,10 @@ in {
         "widgets": {
           "battery": {
             ${cfg.widgets.battery.configString}
-          }
+          },
+          "controlCenter": {
+            ${cfg.widgets.controlCenter.configString}
+          },
         }
       '';
     };
