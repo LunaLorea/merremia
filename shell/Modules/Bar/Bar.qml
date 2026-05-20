@@ -24,7 +24,7 @@ Variants {
 
             property bool isHidden: Config.bar.autoHide.enable
             property bool windowVisible: !Config.bar.autoHide.enable
-            visible: !isHidden || windowVisible || !Config.autoHide.enable
+            visible: !isHidden || windowVisible || !Config.bar.autoHide.enable || PanelService.hasOpenedPanel
 
             WlrLayershell.exclusionMode: (Config.bar.autoHide.enable && !Config.bar.autoHide.takeupSpace) ? ExclusionMode.Ignore : ExclusionMode.Auto
 
@@ -47,14 +47,20 @@ Variants {
                     }
                 }
             }
+
             Timer {
                 id: autoHideTimer
                 interval: Config.bar.autoHide.timer
                 repeat: false
                 onTriggered: {
-                    bar.isHidden = true;
-                    running = false;
-                    windowHideTimer.running = true;
+                    if (PanelService.hasOpenedPanel) {
+                        bar.isHidden = !PanelService.hasOpenedPanel;
+                        return;
+                    } else {
+                        bar.isHidden = true;
+                        running = false;
+                        windowHideTimer.running = true;
+                    }
                 }
             }
 
@@ -79,7 +85,7 @@ Variants {
                     anchors.fill: parent
                     clip: true
 
-                    opacity: (bar.isHidden && Config.autoHide.enable) ? 0 : 1
+                    opacity: (bar.isHidden && Config.bar.autoHide.enable) ? 0 : 1
                     Behavior on opacity {
                         enabled: Config.bar.autoHide.enable
                         NumberAnimation {
@@ -88,6 +94,13 @@ Variants {
                         }
                     }
 
+                    Connections {
+                        target: PanelService
+                        onWillClose: {
+                            bar.isHidden = true;
+                            windowHideTimer.running = true;
+                        }
+                    }
                     MouseArea {
                         anchors.fill: parent
                         acceptedButtons: Qt.RightButton
