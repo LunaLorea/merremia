@@ -43,6 +43,23 @@ in {
       };
     };
 
+    autoHide = {
+      enable = mkOption {
+        description = "Enable autohiding of the bar";
+        type = types.bool;
+        default = false;
+      };
+      timer = mkOption {
+        description = "Delay until bar is hidden in ms.";
+        type = types.float;
+        default = 200.0;
+      };
+      takeupSpace = mkOption {
+        description = "Wether the bar should take up space when shown. Only has an effect if autoHide is enabled.";
+        type = types.bool;
+        default = false;
+      };
+    };
     monitors = mkOption {
       description = "Set options for specific monitors, to change default values use \"*\"";
       example = ''
@@ -55,53 +72,57 @@ in {
           };
         };
       '';
-      type = types.attrsOf (lib.types.submodule ({...}: {
-        options = {
-          enable = mkOption {
-            description = "Enables the bar for a specific monitor.";
-            type = types.bool;
-            default = true;
-          };
-          position = mkOption {
-            description = "Where the bar is located for a specific monitor.";
-            type = types.str;
-            default = "top";
-          };
-          widgets = {
-            widgetSeparator = mkOption {
-              #TODO
-              description = "(Not Implemented) Wether to enable separators between the widgets";
-              type = types.bool;
-              default = false;
+      type = types.attrsOf (
+        lib.types.submodule (
+          {...}: {
+            options = {
+              enable = mkOption {
+                description = "Enables the bar for a specific monitor.";
+                type = types.bool;
+                default = true;
+              };
+              position = mkOption {
+                description = "Where the bar is located for a specific monitor.";
+                type = types.str;
+                default = "top";
+              };
+              widgets = {
+                widgetSeparator = mkOption {
+                  #TODO
+                  description = "(Not Implemented) Wether to enable separators between the widgets";
+                  type = types.bool;
+                  default = false;
+                };
+                left = mkOption {
+                  description = "The widget to show on the left side of the bar.";
+                  type = types.listOf lib.types.str;
+                  default = [
+                    "systemMonitor"
+                    "workspaces"
+                  ];
+                };
+                middle = mkOption {
+                  description = "The widget to show in the middle of the bar.";
+                  type = types.listOf lib.types.str;
+                  default = ["clock"];
+                };
+                right = mkOption {
+                  description = "The widget to show on the right side of the bar.";
+                  type = types.listOf lib.types.str;
+                  default = [
+                    "pomodoro"
+                    "battery"
+                    "wifi"
+                    "bluetooth"
+                    "audio"
+                    "controlCenter"
+                  ];
+                };
+              };
             };
-            left = mkOption {
-              description = "The widget to show on the left side of the bar.";
-              type = types.listOf lib.types.str;
-              default = [
-                "systemMonitor"
-                "workspaces"
-              ];
-            };
-            middle = mkOption {
-              description = "The widget to show in the middle of the bar.";
-              type = types.listOf lib.types.str;
-              default = ["clock"];
-            };
-            right = mkOption {
-              description = "The widget to show on the right side of the bar.";
-              type = types.listOf lib.types.str;
-              default = [
-                "pomodoro"
-                "battery"
-                "wifi"
-                "bluetooth"
-                "audio"
-                "controlCenter"
-              ];
-            };
-          };
-        };
-      }));
+          }
+        )
+      );
       default = {
         "*" = {};
       };
@@ -141,7 +162,11 @@ in {
         },
         "capsule": false,
         "floating": ${lib.boolToString cfg.style.floating},
-
+        "autoHide": {
+          "enable": ${lib.boolToString cfg.autoHide.enable},
+          "timer": ${lib.strings.floatToString cfg.autoHide.timer},
+          "takeupSpace": ${lib.boolToString cfg.autoHide.takeupSpace},
+        },
         "monitors": {
           ${lib.strings.concatStringsSep "\n    " (lib.mapAttrsToList mkMonitorConfig cfg.monitors)}
         },

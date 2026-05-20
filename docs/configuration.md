@@ -109,6 +109,31 @@ merremia.modules.bar.widgets.controlCenter.widgets.profileCard.template = "{user
     
 #### Global options
 
+#### Auto Hide
+
+Enable automatically hiding the bar and show it when touching the side the bar
+is on. Defaults to false.
+
+```nix
+merremia.modules.bar.autoHide.enable = true;
+```
+
+Choose how long the bar lingers after moving off the bar, default is 200ms.
+
+```nix
+merremia.modules.bar.autoHide.timer = 500.0;
+```
+
+If you want the bar to take up window space, meaning pushing other applications
+away when showing, enable this. Only applies if autoHide is set to true.
+Defaults to false.
+
+```nix
+merremia.modules.bar.autoHide.takeupSpace = true;
+```
+
+#### Styling
+
 The bar is split into three sections, left - center - right, which are composed
 of the widgets diplayed inside them. You can change the background opacity of
 the sections of the bar or the entire bar. Default is bar **opaque** and

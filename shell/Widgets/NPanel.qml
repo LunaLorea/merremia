@@ -142,6 +142,7 @@ Loader {
             Component.onCompleted: {
                 Logger.log("NPanel", "Opened", root.objectName, "on Screen", screen.name);
                 dimmingOpacity = 0; //Style.opacityHeavy
+                Logger.log("NPanel", "hasOpenedPanel: ", PanelService.hasOpenedPanel);
             }
 
             Connections {
