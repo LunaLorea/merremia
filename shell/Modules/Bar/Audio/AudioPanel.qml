@@ -165,8 +165,6 @@ NPanel {
                                                 border.width: Math.max(1, Style.borderS * scaling)
                                                 radius: Style.radiusM * scaling
 
-                                                Component.onCompleted: Logger.log("SinkInfo", JSON.stringify(modelData))
-
                                                 RowLayout {
                                                     id: deviceLayout
                                                     implicitHeight: childrenRect.height
@@ -256,8 +254,6 @@ NPanel {
                                                 Layout.preferredHeight: deviceLayout.implicitHeight + (Style.marginM * scaling * 2)
                                                 border.width: Math.max(1, Style.borderS * scaling)
                                                 radius: Style.radiusM * scaling
-
-                                                Component.onCompleted: Logger.log("SinkInfo", JSON.stringify(modelData))
 
                                                 RowLayout {
                                                     id: deviceLayout
