@@ -47,7 +47,7 @@ NPanel {
             }
             anchors.margins: content.cardSpacing
             spacing: Style.marginM * scaling
-            property real cellSize: 75 * root.scaling
+            property real cellSize: (Style.capsuleHeight + 2 * Style.marginM) * root.scaling
             implicitHeight: childrenRect.height
 
             ProfileCard {
@@ -63,10 +63,12 @@ NPanel {
                 Layout.fillWidth: true
                 Layout.preferredHeight: parent.cellSize
                 Shortcuts {
+                    scaling: root.scaling
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                 }
                 SystemControll {
+                    scaling: root.scaling
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                 }
