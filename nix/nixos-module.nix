@@ -26,7 +26,7 @@ in {
 
     serviceConfig = {
       Type = "simple";
-      ExecStart = (lib.getExe cfg.quickshell.package) + " -p ${config.merremia.package}/bin";
+      ExecStart = lib.getExe config.merremia.package.override {quickshell = config.merremia.quickshell.package;};
       Restart = "on-failure";
     };
 

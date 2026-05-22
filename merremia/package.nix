@@ -1,34 +1,37 @@
-{pkgs, ...}:
-pkgs.stdenvNoCC.mkDerivation {
+{
+  stdenvNoCC,
+  lib,
+  qt6,
+  quickshell,
+}:
+stdenvNoCC.mkDerivation {
   name = "merremia";
   src = ./src;
-
   nativeBuildInputs = [
-    pkgs.qt6.wrapQtAppsHook
+    qt6.wrapQtAppsHook
   ];
 
   buildInputs = [
-    pkgs.qt6.qtbase
-    pkgs.qt6.qtmultimedia
+    qt6.qtbase
+    qt6.qtmultimedia
   ];
 
   buildPhase = ''
-    mkdir $out
-    mkdir -p $out/bin/shell
-    cp $src/* $out/bin/shell -r
-    ln -s ${pkgs.quickshell}/bin/qs $out/bin/merremia-shell
+    mkdir -p $out/share/merremia $out/bin
+    cp $src/* $out/share/merremia -r
+    ln -s ${quickshell}/bin/qs $out/bin/merremia
   '';
 
   preFixup = ''
     qtWrapperArgs+=(
-      --set-default QS_CONFIG_PATH "$out/bin/shell"
+      --set-default QS_CONFIG_PATH "$out/share/merremia"
     )
   '';
 
   meta = {
     description = "A desktop shell for Wayland built with quickshell";
     homepage = "https://codeberg.org/lunalorea/Merremia";
-    license = pkgs.lib.licenses.mit;
-    mainProgram = "merremia-shell";
+    license = lib.licenses.mit;
+    mainProgram = "merremia";
   };
 }

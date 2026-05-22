@@ -18,10 +18,7 @@
       system: let
         pkgs = nixpkgs.legacyPackages.${system};
       in {
-        default = import ./merremia/package.nix {
-          inherit pkgs;
-          lib = pkgs.lib;
-        };
+        default = pkgs.callPackage ./merremia/package.nix {};
       }
     );
 

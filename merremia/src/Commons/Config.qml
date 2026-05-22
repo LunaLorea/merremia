@@ -9,6 +9,9 @@ Singleton {
 
     property string shellName: "quickBar"
 
+    // --- Persistent Files
+    property string cacheDir: Quickshell.env("HOME") + "/.cache" + "/" + shellName + "/"
+
     // --- System information
     property string template: "{USER}@{HOST}"
 
@@ -73,6 +76,4 @@ Time to {timeState}: {time}"
         Logger.log("Settings", "Settings loaded");
         settingsLoaded();
     }
-    // --- Persistant Files
-    property string cacheDir: Quickshell.env("HOME") + "/.cache" + "/" + shellName + "/"
 }
