@@ -97,6 +97,20 @@ Enable the bar module, default is **true**.
 merremia.modules.bar.enable = true;
 ```
 
+#### Clock
+
+A string describing the way the clock and tooltip is displayed. Text inside {}
+will be replaced according to
+[QT Time formating documentation](https://doc.qt.io/qt-6/qml-qtqml-qt.html#formatDateTime-method).
+No special characters inside {} allowed.
+
+````nix
+merremia.modules.bar.widgets.clock = {
+    template = "{hh}:{mm}";
+    tooltipTemplate = "Today is {dddd} {dd}.{MM}.{yy}";
+};
+    ```
+
 #### Control Center
 
 #### Profile Card
@@ -106,7 +120,8 @@ are {user} and {hostname}.
 
 ```nix
 merremia.modules.bar.widgets.controlCenter.widgets.profileCard.template = "{user}@{hostname}";
-```
+````
+
 #### Global options
 
 #### Auto Hide
@@ -147,7 +162,7 @@ merremia.modules.bar.style = {
     section = 0.0;
   };
 };
-````
+```
 
 You can also choose if you want the bar to be floating or not, default is
 **false**.
