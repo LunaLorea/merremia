@@ -6,80 +6,71 @@ import qs.Widgets
 import qs.Commons
 import qs.Services
 
-
 Rectangle {
-  id: root
+    id: root
 
-  readonly property var now: Time.date
-  property real scaling: 1.0
-  property ShellScreen screen
-  property string tooltipText: Qt.formatDateTime(now, "dddd".trim())
+    property ShellScreen screen
+    readonly property var now: Time.date
+    property real scaling: 1
+    readonly property var config: Config.bar.widgets.clock
+    property string tooltipText: format(config.tooltipTemplate)
 
-  implicitWidth: (loader.width + 2 * (Settings.bar.capsule ? Style.marginM : 0) * scaling)
-  implicitHeight: Style.capsuleHeight * scaling
+    implicitWidth: (loader.width + 2 * (Config.bar.capsule ? Style.marginM : 0) * scaling)
+    implicitHeight: Style.capsuleHeight * scaling
 
-  radius: Style.radiusS * scaling
-  color: Settings.bar.capsule ? Colors.bgSecondary : Colors.transparent
+    radius: Style.radiusS * scaling
+    color: Config.bar.capsule ? Colors.bgSecondary : Colors.transparent
 
-  Item {
-    id: clockContainer
-    anchors.centerIn: parent
-    anchors.fill: parent
-    
-    Loader {
-      id: loader
-
-      anchors.centerIn: parent
-
-      sourceComponent: ColumnLayout {
+    function format(template) {
+        let result = template.replace(/{\s*(\w+?)\s*}/g, (_, key) => {
+            return Qt.formatDateTime(now, key);
+        });
+        return result;
+    }
+    Item {
+        id: clockContainer
         anchors.centerIn: parent
-        spacing: 2
+        anchors.fill: parent
 
-        Repeater {
-          id: repeater
-          model: Qt.formatDateTime(now, Settings.clockFormat.trim()).split("\\n")
-          NText {
-            visible: text !== ""
-            text: modelData
+        Loader {
+            id: loader
 
-            font.pointSize: Style.fontSizeM * root.scaling
-            font.weight: Style.fontWeightBold
-            color: Colors.fgSecondary
+            anchors.centerIn: parent
 
-            wrapMode: Text.WordWrap
-            Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
-          }
+            sourceComponent: ColumnLayout {
+                anchors.centerIn: parent
+                spacing: 2
+
+                Repeater {
+                    id: repeater
+                    model: root.format(root.config.template).split("\\n")
+                    NText {
+                        visible: text !== ""
+                        text: modelData
+
+                        font.pointSize: Style.fontSizeM * root.scaling
+                        font.weight: Style.fontWeightBold
+                        color: Colors.fgSecondary
+
+                        wrapMode: Text.WordWrap
+                        Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
+                    }
+                }
+            }
         }
-      }
     }
-  }
-  
-  Process {
-    id: startCalendar
-    running: false
-    command: [ "firefox", "-p", "calendar", "--name", "Firefox-calendar", "-no-remote"]
-  }
 
-  MouseArea {
-    anchors.fill: parent
-    acceptedButtons: Qt.LeftButton
-    cursorShape: Qt.PointingHandCursor
-    onClicked: function() {
-      startCalendar.running = !startCalendar.running
+    MouseArea {
+        enabled: true
+        anchors.fill: parent
+        cursorShape: root.enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+        acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
+        hoverEnabled: true
+        onEntered: {
+            TooltipService.show(root, root.tooltipText, "auto", 1000);
+        }
+        onExited: {
+            TooltipService.hide();
+        }
     }
-  }
-
-  MouseArea {
-    enabled: true
-    anchors.fill: parent
-    cursorShape: root.enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
-    acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
-    hoverEnabled: true
-    onEntered: {
-      TooltipService.show(root, root.tooltipText, "auto", 1000)
-    }
-    onExited: {
-      TooltipService.hide()
-    }
-  }
 }

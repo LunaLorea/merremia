@@ -47,10 +47,6 @@
       ]
 
 
-      // --- Clock Settings
-      property string clockFormat: "HH:MM"
-
-
       signal settingsLoaded
 
       Component.onCompleted: {

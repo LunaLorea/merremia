@@ -15,6 +15,7 @@ in {
   imports = [
     ./widgets/battery.nix
     ./widgets/controlCenter
+    ./widgets/clock.nix
   ];
 
   options.merremia.modules.bar = {
@@ -176,6 +177,9 @@ in {
           },
           "controlCenter": {
             ${cfg.widgets.controlCenter.configString}
+          },
+          "clock": {
+            ${cfg.widgets.clock.configString}
           },
         }
       '';
