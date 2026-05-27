@@ -102,12 +102,11 @@ merremia.modules.bar.enable = true;
 A string describing the way the clock and tooltip is displayed. Text inside {}
 will be replaced according to
 [QT Time formating documentation](https://doc.qt.io/qt-6/qml-qtqml-qt.html#formatDateTime-method).
-No special characters inside {} allowed.
 
 ````nix
 merremia.modules.bar.widgets.clock = {
-    template = "{hh}:{mm}";
-    tooltipTemplate = "Today is {dddd} {dd}.{MM}.{yy}";
+    template = "{hh:mm}";
+    tooltipTemplate = "Today is {dddd, {dd.MM.yy}";
 };
     ```
 

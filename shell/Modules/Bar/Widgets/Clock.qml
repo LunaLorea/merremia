@@ -22,7 +22,7 @@ Rectangle {
     color: Config.bar.capsule ? Colors.bgSecondary : Colors.transparent
 
     function format(template) {
-        let result = template.replace(/{\s*(\w+?)\s*}/g, (_, key) => {
+        let result = template.replace(/{([^}]*)}/g, (_, key) => {
             return Qt.formatDateTime(now, key);
         });
         return result;
