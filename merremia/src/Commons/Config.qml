@@ -7,13 +7,11 @@ import qs.Commons
 Singleton {
     id: root
 
-    property string shellName: "quickBar"
+    property string shellName: "merremia"
 
     // --- Persistent Files
-    property string cacheDir: Quickshell.env("HOME") + "/.cache" + "/" + shellName + "/"
-
-    // --- System information
-    property string template: "{USER}@{HOST}"
+    readonly property string configDir: ensureTrailingSlash(Quickshell.env("MERREMIA_CONFIG_DIR") || (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/" + shellName + "/")
+    readonly property string cacheDir: ensureTrailingSlash(Quickshell.env("MERREMIA_CACHE_DIR") || (Quickshell.env("XDG_CACHE_HOME") || Quickshell.env("HOME") + "/.cache") + "/" + shellName + "/")
 
     // --- bar settings
     property var bar: {
@@ -25,6 +23,11 @@ Singleton {
         },
         "capsule": false,
         "floating": false,
+        "autoHide": {
+            "enable": false,
+            "timer": 200.000000,
+            "takeupSpace": false
+        },
         "monitors": {
             "*": {
                 "showBar": true,
@@ -51,6 +54,17 @@ Singleton {
                 tooltipTemplate: "Charge: {percent}%
 {state}
 Time to {timeState}: {time}"
+            },
+            "controlCenter": {
+                "widgets": {
+                    "profileCard": {
+                        template: "{user}@{hostname}"
+                    }
+                }
+            },
+            "clock": {
+                template: "{hh:mm}",
+                tooltipTemplate: "Today is {dddd, dd.MM.yy}"
             }
         }
     }
@@ -67,10 +81,12 @@ Time to {timeState}: {time}"
         }
     ]
 
-    // --- Clock Settings
-    property string clockFormat: "HH:MM"
-
     signal settingsLoaded
+
+    // --- Helper Functions
+    function ensureTrailingSlash(path) {
+        return path.endsWith("/") ? path : path + "/";
+    }
 
     Component.onCompleted: {
         Logger.log("Settings", "Settings loaded");
