@@ -48,7 +48,6 @@ NPanel {
             anchors.margins: content.cardSpacing
             spacing: Style.marginM * scaling
             property real cellSize: (Style.capsuleHeight + 2 * Style.marginM) * root.scaling
-            implicitHeight: childrenRect.height
 
             ProfileCard {
                 Layout.fillWidth: true
