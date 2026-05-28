@@ -37,15 +37,6 @@ Singleton {
                     "middle": ["clock"],
                     "right": ["pomodoro", "battery", "wifi", "bluetooth", "audio", "controlCenter"]
                 }
-            },
-            "HDMI-A-1": {
-                "showBar": true,
-                "barPosition": "top",
-                "barWidgets": {
-                    "left": ["workspaces"],
-                    "middle": ["clock"],
-                    "right": ["pomodoro", "battery", "wifi", "bluetooth", "audio", "controlCenter"]
-                }
             }
         },
         "widgets": {
@@ -90,6 +81,8 @@ Time to {timeState}: {time}"
 
     Component.onCompleted: {
         Logger.log("Settings", "Settings loaded");
+        Logger.log("Config", "Config directory:", configDir);
+        Logger.log("Config", "Cache directory:", cacheDir);
         settingsLoaded();
     }
 }
