@@ -136,7 +136,7 @@ Loader {
         PanelWindow {
             id: panelWindow
 
-            readonly property string barPosition: Config.monitors[0].barPosition
+            readonly property string barPosition: ScalingService.getScreenBarPosition(root.screen)
             readonly property bool barIsVisible: true
 
             Component.onCompleted: {
