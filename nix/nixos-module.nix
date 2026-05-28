@@ -24,6 +24,10 @@ in {
       pkgs.networkmanager
     ];
 
+    environment = {
+      MERREMIA_CONFIG_DIR = cfg.config.configDir;
+    };
+
     serviceConfig = {
       Type = "simple";
       ExecStart = lib.getExe (config.merremia.package.override {quickshell = config.merremia.quickshell.package;});

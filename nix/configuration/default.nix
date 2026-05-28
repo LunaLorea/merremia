@@ -59,13 +59,23 @@
   '';
 in {
   options.merremia.config = {
-    configFile = mkOption {
+    configDir = mkOption {
       type = types.path;
       visible = false;
-      default = pkgs.writeTextFile {
-        name = "config.qml";
-        text = settingsText;
-      };
+      default = let
+        name = "configDir";
+        colors = cfg.colors.colorQml;
+        configFile = pkgs.writeTextFile {
+          name = "Config.qml";
+          text = settingsText;
+        };
+        buildCommand = ''
+          mkdir $out
+          cp ${configFile} $out/Config.qml
+          cp ${colors} $out/Colors.qml
+        '';
+      in
+        pkgs.runCommand name {} buildCommand;
     };
   };
   imports = [
