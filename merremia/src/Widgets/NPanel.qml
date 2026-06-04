@@ -244,7 +244,7 @@ Loader {
                 scale: root.scaleValue
                 opacity: root.isMasked ? 0 : root.opacityValue
                 x: isDragged ? manualX : calculatedX
-                y: (isDragged ? manualY : calculatedY) + (Config.bar.floating ? Style.marginS : 0)
+                y: (isDragged ? manualY : calculatedY) + (Config.data.bar.floating ? Style.marginS : 0)
 
                 // ---------------------------------------------
                 // Does not account for corners are they are negligible and helps keep the code clean.

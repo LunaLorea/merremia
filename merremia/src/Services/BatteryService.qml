@@ -12,8 +12,8 @@ Singleton {
     // Public values
     property UPowerDevice displayDevice: UPower.displayDevice
 
-    property string template: Config.bar.widgets.battery.template
-    property string tooltipTemplate: Config.bar.widgets.battery.tooltipTemplate
+    property string template: Config.data.bar.widgets.battery.template
+    property string tooltipTemplate: Config.data.bar.widgets.battery.tooltipTemplate
     property string displayString: format(template)
     property string tooltipString: format(tooltipTemplate)
     property string percentage: batteryPercentage > -1 ? (batteryPercentage) : "?"

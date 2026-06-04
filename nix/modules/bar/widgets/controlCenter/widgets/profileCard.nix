@@ -16,12 +16,5 @@ in {
       default = "{user}@{hostname}";
       type = types.str;
     };
-    configString = mkOption {
-      type = types.str;
-      visible = false;
-      default = ''
-        template: "${cfg.template}",
-      '';
-    };
   };
 }

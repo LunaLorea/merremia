@@ -9,15 +9,24 @@ Singleton {
 
     // Cache for current scales - updated via signals
     property var currentMonitors: ({})
+    property bool isLoaded: false
 
     Component.onCompleted: {
-        onConfigLoaded();
         Logger.log("Scaling", "Service started");
+        load();
     }
 
-    function onConfigLoaded() {
+    function load() {
+        if (!Config.isLoaded) {
+            Qt.callLater(load);
+            return;
+        }
+        onLoaded();
+    }
+
+    function onLoaded() {
         // Initialize cache from Config once they are loaded on startup
-        var monitors = Config.monitors || [];
+        var monitors = Config.data.monitors || [];
         for (var i = 0; i < monitors.length; i++) {
             if (monitors[i].name && monitors[i].scale !== undefined) {
                 currentMonitors[monitors[i].name] = {
@@ -33,6 +42,7 @@ Singleton {
                 Logger.log("ScreenService", "Caching settings for", monitors[i].name, ":", monitors[i].scale);
             }
         }
+        isLoaded = true;
     }
 
     // -------------------------------------------
@@ -111,8 +121,7 @@ Singleton {
                 return scale;
             }
         } catch (e) {
-
-            //Logger.warn(e)
+            Logger.warn("ScalingService", e);
         }
         return 1.0;
     }
@@ -129,10 +138,9 @@ Singleton {
                 return scale;
             }
         } catch (e) {
-
-            //Logger.warn(e)
+            Logger.warn("ScalingService", e);
         }
-        return 1.0;
+        return 0.25;
     }
     // -------------------------------------------
     // get bar widget status for screen

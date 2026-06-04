@@ -12,14 +12,14 @@ Rectangle {
     property ShellScreen screen
     readonly property var now: Time.date
     property real scaling: 1
-    readonly property var config: Config.bar.widgets.clock
+    readonly property var config: Config.data.bar.widgets.clock
     property string tooltipText: format(config.tooltipTemplate)
 
-    implicitWidth: (loader.width + 2 * (Config.bar.capsule ? Style.marginM : 0) * scaling)
+    implicitWidth: (loader.width + 2 * (Config.data.bar.capsule ? Style.marginM : 0) * scaling)
     implicitHeight: Style.capsuleHeight * scaling
 
     radius: Style.radiusS * scaling
-    color: Config.bar.capsule ? Colors.bgSecondary : Colors.transparent
+    color: Config.data.bar.capsule ? Colors.bgSecondary : Colors.transparent
 
     function format(template) {
         let result = template.replace(/{([^}]*)}/g, (_, key) => {

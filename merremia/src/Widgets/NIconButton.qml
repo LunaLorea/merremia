@@ -20,7 +20,7 @@ Rectangle {
     property bool allowClickWhenDisabled: false
     property bool hovering: false
 
-    property color colorBg: Config.bar.capsule ? Colors.bgSecondary : Colors.transparent
+    property color colorBg: Config.data.bar.capsule ? Colors.bgSecondary : Colors.transparent
     property color colorFg: Colors.fgPrimary
     property color colorBgHover: Colors.bgHighlight
     property color colorFgHover: Colors.fgTertiary
@@ -36,7 +36,7 @@ Rectangle {
     implicitHeight: baseSize
 
     color: root.enabled && root.hovering ? colorBgHover : colorBg
-    radius: Config.bar.capsule ? width * 0.5 : Style.radiusXS
+    radius: Config.data.bar.capsule ? width * 0.5 : Style.radiusXS
 
     Behavior on color {
         ColorAnimation {

@@ -14,16 +14,5 @@ in {
     ./widgets/profileCard.nix
   ];
   options.merremia.modules.bar.widgets.controlCenter = {
-    configString = mkOption {
-      type = types.str;
-      visible = false;
-      default = ''
-        "widgets": {
-            "profileCard": {
-                ${cfg.widgets.profileCard.configString}
-            },
-        },
-      '';
-    };
   };
 }

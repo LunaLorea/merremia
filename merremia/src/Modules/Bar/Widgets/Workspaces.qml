@@ -63,10 +63,10 @@ Item {
                 property bool isHovered: false
                 property color textColor: (model.isFocused || isHovered) ? Colors.fgTertiary : Colors.fgSecondary
 
-                width: (Config.bar.capsule ? (model.isFocused ? 40 : Style.capsuleHeight) : Style.capsuleHeight) * scaling
+                width: (Config.data.bar.capsule ? (model.isFocused ? 40 : Style.capsuleHeight) : Style.capsuleHeight) * scaling
                 height: 25 * scaling
                 color: isHovered ? Colors.bgHighlight : (model.isFocused ? Colors.bgSelection : Colors.transparent)
-                radius: (Config.bar.capsule ? width * 0.5 : Style.radiusXS) * scaling
+                radius: (Config.data.bar.capsule ? width * 0.5 : Style.radiusXS) * scaling
 
                 Behavior on color {
                     ColorAnimation {

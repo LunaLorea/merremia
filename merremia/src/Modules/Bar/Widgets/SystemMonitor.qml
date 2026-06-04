@@ -16,7 +16,7 @@ Rectangle {
     implicitWidth: Math.round(mainRow.implicitWidth + Style.marginM * 2)
     implicitHeight: Style.capsuleHeight
     radius: Style.radiusM
-    color: Config.bar.capsule ? Colors.bgSecondary : Colors.transparent
+    color: Config.data.bar.capsule ? Colors.bgSecondary : Colors.transparent
 
     MouseArea {
         id: mouseArea

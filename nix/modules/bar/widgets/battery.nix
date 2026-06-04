@@ -28,14 +28,6 @@ in {
       default = "Charge: {percent}%\n{state}\nTime to {timeState}: {time}";
       type = types.str;
     };
-    configString = mkOption {
-      type = types.str;
-      visible = false;
-      default = ''
-        template: "${cfg.template}",
-        tooltipTemplate: "${cfg.tooltipTemplate}",
-      '';
-    };
   };
   config = {
     services.upower.enable = mkIf cfg.enable true;

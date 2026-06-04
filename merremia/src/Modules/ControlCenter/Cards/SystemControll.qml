@@ -15,7 +15,7 @@ NBox {
     property string uptimeText: "--"
     property real scaling: 1
 
-    readonly property var config: Config.bar.widgets.controlCenter.widgets.profileCard
+    readonly property var config: Config.data.bar.widgets.controlCenter.widgets.profileCard
 
     property var templateData: {
         "user": Quickshell.env("USER"),

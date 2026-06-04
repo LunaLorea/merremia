@@ -2,16 +2,17 @@
   lib,
   config,
   ...
-}: let
+}:
+let
   cfg = config.merremia.modules.bar;
-  inherit
-    (lib)
+  inherit (lib)
     mkOption
     mkEnableOption
     mkDefault
     types
     ;
-in {
+in
+{
   imports = [
     ./widgets/battery.nix
     ./widgets/controlCenter
@@ -75,7 +76,8 @@ in {
       '';
       type = types.attrsOf (
         lib.types.submodule (
-          {...}: {
+          { ... }:
+          {
             options = {
               enable = mkOption {
                 description = "Enables the bar for a specific monitor.";
@@ -105,7 +107,7 @@ in {
                 middle = mkOption {
                   description = "The widget to show in the middle of the bar.";
                   type = types.listOf lib.types.str;
-                  default = ["clock"];
+                  default = [ "clock" ];
                 };
                 right = mkOption {
                   description = "The widget to show on the right side of the bar.";
@@ -125,64 +127,8 @@ in {
         )
       );
       default = {
-        "*" = {};
+        "*" = { };
       };
-    };
-    configString = mkOption {
-      type = types.str;
-      visible = false;
-      default = let
-        mkQmlListFromList = list:
-          if list == []
-          then ""
-          else ''"${lib.strings.concatStringsSep "\",\n          \"" list}"'';
-
-        mkMonitorConfig = name: attrs: ''
-          "${name}": {
-                "showBar": ${lib.boolToString attrs.enable},
-                "barPosition": "${attrs.position}",
-                "barWidgets": {
-                  "left": [
-                    ${mkQmlListFromList attrs.widgets.left}
-                  ],
-                  "middle": [
-                    ${mkQmlListFromList attrs.widgets.middle}
-                  ],
-                  "right": [
-                    ${mkQmlListFromList attrs.widgets.right}
-                  ]
-                }
-              },
-        '';
-      in ''
-        "enable": ${lib.boolToString cfg.enable},
-        "backgroundOpacity": {
-          "bar": ${lib.strings.floatToString cfg.style.backgroundOpacity.bar},
-          "section": ${lib.strings.floatToString cfg.style.backgroundOpacity.section},
-          "widgetSeparator": 0.0,
-        },
-        "capsule": false,
-        "floating": ${lib.boolToString cfg.style.floating},
-        "autoHide": {
-          "enable": ${lib.boolToString cfg.autoHide.enable},
-          "timer": ${lib.strings.floatToString cfg.autoHide.timer},
-          "takeupSpace": ${lib.boolToString cfg.autoHide.takeupSpace},
-        },
-        "monitors": {
-          ${lib.strings.concatStringsSep "\n    " (lib.mapAttrsToList mkMonitorConfig cfg.monitors)}
-        },
-        "widgets": {
-          "battery": {
-            ${cfg.widgets.battery.configString}
-          },
-          "controlCenter": {
-            ${cfg.widgets.controlCenter.configString}
-          },
-          "clock": {
-            ${cfg.widgets.clock.configString}
-          },
-        }
-      '';
     };
   };
 

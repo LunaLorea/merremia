@@ -22,13 +22,5 @@ in {
       default = "Today is {dddd, dd.MM.yy}";
       type = types.str;
     };
-    configString = mkOption {
-      type = types.str;
-      visible = false;
-      default = ''
-        template: "${cfg.template}",
-        tooltipTemplate: "${cfg.tooltipTemplate}",
-      '';
-    };
   };
 }

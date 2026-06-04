@@ -19,9 +19,9 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        opacity: Config.bar.backgroundOpacity.section
+        opacity: Config.data.bar.style.backgroundOpacity.section
         color: (widgets.width > 0) ? Colors.bgSecondary : Colors.transparent
-        radius: Config.bar.floating ? Style.radiusXXS : 0
+        radius: Config.data.bar.style.floating ? Style.radiusXXS : 0
     }
 
     implicitWidth: widgets.width + (Style.marginM * 2 * scaling)
@@ -50,11 +50,11 @@ Item {
             delegate: RowLayout {
                 spacing: Style.marginS * scaling
                 Rectangle {
-                    visible: (model.index > 0) && (Config.bar.backgroundOpacity.widgetSeparator > 0)
+                    visible: (model.index > 0) && (Config.data.bar.style.backgroundOpacity.widgetSeparator > 0)
                     width: 2
                     height: Style.capsuleHeight * scaling
                     color: Colors.mOutline
-                    opacity: Config.bar.backgroundOpacity.widgetSeparator
+                    opacity: 1 // Config.data.bar.style.backgroundOpacity.widgetSeparator
                 }
                 BarWidgetLoader {
                     widgetId: (modelData !== undefined ? modelData : "")
