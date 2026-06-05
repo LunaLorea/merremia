@@ -18,6 +18,8 @@ Singleton {
     property string disconnectingFrom: ""
     property string forgettingNetwork: ""
 
+    property string nmcli: `${Binaries.networkmanager}/bin/nmcli`
+
     property bool ignoreScanResults: false
     property bool scanPending: false
 
@@ -207,7 +209,7 @@ Singleton {
     Process {
         id: ethernetStateProcess
         running: true
-        command: ["nmcli", "-t", "-f", "DEVICE,TYPE,STATE", "device"]
+        command: [root.nmcli, "-t", "-f", "DEVICE,TYPE,STATE", "device"]
 
         stdout: StdioCollector {
             onStreamFinished: {
@@ -228,7 +230,7 @@ Singleton {
     Process {
         id: wifiStateProcess
         running: false
-        command: ["nmcli", "radio", "wifi"]
+        command: [root.nmcli, "radio", "wifi"]
 
         stdout: StdioCollector {
             onStreamFinished: {
@@ -245,7 +247,7 @@ Singleton {
     Process {
         id: wifiStateEnableProcess
         running: false
-        command: ["nmcli", "radio", "wifi", cacheAdapter.wifiState ? "on" : "off"]
+        command: [root.nmcli, "radio", "wifi", cacheAdapter.wifiState ? "on" : "off"]
 
         stdout: StdioCollector {
             onStreamFinished: {
@@ -268,7 +270,7 @@ Singleton {
     Process {
         id: profileCheckProcess
         running: false
-        command: ["nmcli", "-t", "-f", "NAME", "connection", "show"]
+        command: [root.nmcli, "-t", "-f", "NAME", "connection", "show"]
 
         stdout: StdioCollector {
             onStreamFinished: {
@@ -299,7 +301,7 @@ Singleton {
     Process {
         id: scanProcess
         running: false
-        command: ["nmcli", "-t", "-f", "SSID,SECURITY,SIGNAL,IN-USE", "device", "wifi", "list", "--rescan", "yes"]
+        command: [root.nmcli, "-t", "-f", "SSID,SECURITY,SIGNAL,IN-USE", "device", "wifi", "list", "--rescan", "yes"]
 
         property var existingProfiles: ({})
 
@@ -441,9 +443,9 @@ Singleton {
 
         command: {
             if (mode === "saved") {
-                return ["nmcli", "connection", "up", "id", ssid];
+                return [root.nmcli, "connection", "up", "id", ssid];
             } else {
-                const cmd = ["nmcli", "device", "wifi", "connect", ssid];
+                const cmd = [root.nmcli, "device", "wifi", "connect", ssid];
                 if (password) {
                     cmd.push("password", password);
                 }
@@ -518,7 +520,7 @@ Singleton {
         id: disconnectProcess
         property string ssid: ""
         running: false
-        command: ["nmcli", "connection", "down", "id", ssid]
+        command: [root.nmcli, "connection", "down", "id", ssid]
 
         stdout: StdioCollector {
             onStreamFinished: {

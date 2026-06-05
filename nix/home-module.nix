@@ -21,7 +21,6 @@ in
       After = [ config.wayland.systemd.target ];
       X-Restart-Triggers = [ cfg.configDir ];
     };
-
     Service = {
       Environment = [
         "MERREMIA_CONFIG_DIR=${cfg.configDir}"

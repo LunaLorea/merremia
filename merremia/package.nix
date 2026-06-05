@@ -3,6 +3,10 @@
   lib,
   qt6,
   quickshell,
+  coreutils,
+  networkmanager,
+  upower,
+  writeTextFile,
 }:
 stdenvNoCC.mkDerivation {
   name = "merremia";
@@ -14,13 +18,24 @@ stdenvNoCC.mkDerivation {
   buildInputs = [
     qt6.qtbase
     qt6.qtmultimedia
+    coreutils
+    networkmanager
+    upower
   ];
 
-  buildPhase = ''
-    mkdir -p $out/share/merremia $out/bin
-    cp $src/* $out/share/merremia -r
-    ln -s ${quickshell}/bin/qs $out/bin/merremia
-  '';
+  buildPhase =
+    let
+      binaries = writeTextFile {
+        name = "config.json";
+        text = (import ./binaries.nix { inherit coreutils networkmanager; });
+      };
+    in
+    ''
+      mkdir -p $out/share/merremia/Commons $out/bin
+      cp ${binaries} $out/share/merremia/Commons/Binaries.qml 
+      cp $src/* $out/share/merremia -ur
+      ln -s ${quickshell}/bin/qs $out/bin/merremia
+    '';
 
   preFixup = ''
     qtWrapperArgs+=(
