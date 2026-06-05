@@ -58,7 +58,7 @@ NPanel {
         Rectangle {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            color: Colors.transparent
+            color: Colors.data.transparent
 
             ColumnLayout {
                 anchors.fill: parent
@@ -68,7 +68,7 @@ NPanel {
                 Rectangle {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    color: Colors.transparent
+                    color: Colors.data.transparent
 
                     Flickable {
                         id: flickable
@@ -177,7 +177,7 @@ NPanel {
                                                         spacing: Style.marginXXS * scaling
                                                         NText {
                                                             text: modelData.description
-                                                            color: selected ? Colors.fgPrimary : Colors.fgSecondary
+                                                            color: selected ? Colors.data.fgPrimary : Colors.data.fgSecondary
                                                             Layout.alignment: Qt.AlignLeft
                                                             Layout.fillWidth: true
                                                         }
@@ -186,18 +186,18 @@ NPanel {
                                                             NText {
                                                                 text: Math.floor(modelData.audio.volume * 100) + "%"
                                                                 font.pointSize: Style.fontSizeXXS
-                                                                color: Colors.fgSecondary
+                                                                color: Colors.data.fgSecondary
                                                             }
                                                             NText {
                                                                 text: modelData.audio.muted ? "•" : ""
                                                                 font.pointSize: Style.fontSizeXXS
-                                                                color: Colors.fgTertiary
+                                                                color: Colors.data.fgTertiary
                                                             }
 
                                                             NText {
                                                                 text: modelData.audio.muted ? "muted" : ""
                                                                 font.pointSize: Style.fontSizeXXS
-                                                                color: Colors.fgTertiary
+                                                                color: Colors.data.fgTertiary
                                                             }
                                                         }
                                                     }
@@ -267,7 +267,7 @@ NPanel {
                                                         spacing: Style.marginXXS * scaling
                                                         NText {
                                                             text: modelData.description
-                                                            color: selected ? Colors.fgPrimary : Colors.fgSecondary
+                                                            color: selected ? Colors.data.fgPrimary : Colors.data.fgSecondary
                                                             Layout.alignment: Qt.AlignLeft
                                                             Layout.fillWidth: true
                                                         }
@@ -276,18 +276,18 @@ NPanel {
                                                             NText {
                                                                 text: Math.floor(modelData.audio.volume * 100) + "%"
                                                                 font.pointSize: Style.fontSizeXXS
-                                                                color: Colors.fgSecondary
+                                                                color: Colors.data.fgSecondary
                                                             }
                                                             NText {
                                                                 text: model.audio.muted ? "•" : ""
                                                                 font.pointSize: Style.fontSizeXXS
-                                                                color: Colors.fgTertiary
+                                                                color: Colors.data.fgTertiary
                                                             }
 
                                                             NText {
                                                                 text: model.audio.muted ? "muted" : ""
                                                                 font.pointSize: Style.fontSizeXXS
-                                                                color: Colors.fgTertiary
+                                                                color: Colors.data.fgTertiary
                                                             }
                                                         }
                                                     }

@@ -7,7 +7,7 @@ import qs.Services
 Slider {
     id: root
 
-    property var cutoutColor: Colors.bgPrimary
+    property var cutoutColor: Colors.data.bgPrimary
     property bool snapAlways: false
     property real heightRatio: 0.7
     property bool hovering: false
@@ -31,7 +31,7 @@ Slider {
         implicitHeight: trackHeight
         height: implicitHeight
         radius: Style.marginXXS
-        color: Colors.bgTertiary
+        color: Colors.data.bgTertiary
 
         // A container composite shape that puts a semicircle on the end
         Item {
@@ -52,7 +52,7 @@ Slider {
                     orientation: Gradient.Horizontal
                     GradientStop {
                         position: 0.0
-                        color: Qt.darker(Colors.fgPrimary, 1.2)
+                        color: Qt.darker(Colors.data.fgPrimary, 1.2)
                         Behavior on color {
                             ColorAnimation {
                                 duration: 300
@@ -61,7 +61,7 @@ Slider {
                     }
                     GradientStop {
                         position: 0.5
-                        color: Colors.fgSecondary
+                        color: Colors.data.fgSecondary
                         SequentialAnimation on position {
                             loops: Animation.Infinite
                             NumberAnimation {
@@ -80,7 +80,7 @@ Slider {
                     }
                     GradientStop {
                         position: 1.0
-                        color: Qt.lighter(Colors.fgPrimary, 1.2)
+                        color: Qt.lighter(Colors.data.fgPrimary, 1.2)
                     }
                 }
             }
@@ -94,7 +94,7 @@ Slider {
 
         Rectangle {
             id: knob
-            color: Colors.transparent
+            color: Colors.data.transparent
             anchors.fill: parent
         }
     }

@@ -61,11 +61,11 @@ Item {
 
             Rectangle {
                 property bool isHovered: false
-                property color textColor: (model.isFocused || isHovered) ? Colors.fgTertiary : Colors.fgSecondary
+                property color textColor: (model.isFocused || isHovered) ? Colors.data.fgTertiary : Colors.data.fgSecondary
 
                 width: (Config.data.bar.capsule ? (model.isFocused ? 40 : Style.capsuleHeight) : Style.capsuleHeight) * scaling
                 height: 25 * scaling
-                color: isHovered ? Colors.bgHighlight : (model.isFocused ? Colors.bgSelection : Colors.transparent)
+                color: isHovered ? Colors.data.bgHighlight : (model.isFocused ? Colors.data.bgSelection : Colors.data.transparent)
                 radius: (Config.data.bar.capsule ? width * 0.5 : Style.radiusXS) * scaling
 
                 Behavior on color {
@@ -81,7 +81,7 @@ Item {
                     }
                 }
 
-                property color text: Colors.fgSecondary
+                property color text: Colors.data.fgSecondary
 
                 NText {
                     color: parent.textColor

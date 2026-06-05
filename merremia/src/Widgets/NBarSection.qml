@@ -20,7 +20,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         opacity: Config.data.bar.style.backgroundOpacity.section
-        color: (widgets.width > 0) ? Colors.bgSecondary : Colors.transparent
+        color: (widgets.width > 0) ? Colors.data.bgSecondary : Colors.data.transparent
         radius: Config.data.bar.style.floating ? Style.radiusXXS : 0
     }
 
@@ -53,7 +53,7 @@ Item {
                     visible: (model.index > 0) && (Config.data.bar.style.backgroundOpacity.widgetSeparator > 0)
                     width: 2
                     height: Style.capsuleHeight * scaling
-                    color: Colors.mOutline
+                    color: Colors.data.fgSecondary
                     opacity: 1 // Config.data.bar.style.backgroundOpacity.widgetSeparator
                 }
                 BarWidgetLoader {

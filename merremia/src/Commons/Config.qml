@@ -41,14 +41,16 @@ Singleton {
                 Logger.log("Config", "Reloading Config after external change was detected.");
                 reloadConfig = true;
                 configFileView.reload();
+                loadConfig();
             }
         }
     }
 
     function scheduleExternalReload() {
         if (!directoriesCreated || configFileView.path === undefined) {
-            externalReloadTimer.restart();
+            return;
         }
+        externalReloadTimer.restart();
     }
 
     FileView {

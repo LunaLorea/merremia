@@ -22,7 +22,7 @@ Singleton {
     property string timeString: secondsToString(charging ? timeToFull : timeToEmpty)
     property string time: (timeString == "00:00") ? null : timeString
     property string timeState: charging ? "full" : "empty"
-    property color statusColor: batteryPercentage * 100 <= 20 ? Colors.accOrange : Colors.fgPrimary
+    property color statusColor: batteryPercentage * 100 <= 20 ? Colors.data.accOrange : Colors.data.fgPrimary
     property int sleepDuration: 100
     property var data: {
         "icon": root.statusIcon,

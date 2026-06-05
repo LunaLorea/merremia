@@ -11,9 +11,9 @@ Rectangle {
     property string text: ""
     property string icon: ""
     property string tooltipText
-    property color backgroundColor: Colors.transparent
-    property color textColor: Colors.fgPrimary
-    property color hoverColor: Colors.bgHighlight
+    property color backgroundColor: Colors.data.transparent
+    property color textColor: Colors.data.fgPrimary
+    property color hoverColor: Colors.data.bgHighlight
     property bool enabled: true
     property real fontSize: Style.fontSizeM * scaling
     property int fontWeight: Style.fontWeightBold
@@ -37,19 +37,19 @@ Rectangle {
     radius: Style.radiusS * scaling
     color: {
         if (!enabled)
-            return outlined ? Colors.transparent : Qt.lighter(Colors.bgSecondary, 1.2);
+            return outlined ? Colors.data.transparent : Qt.lighter(Colors.data.bgSecondary, 1.2);
         if (hovered)
             return hoverColor;
-        return outlined ? Colors.transparent : backgroundColor;
+        return outlined ? Colors.data.transparent : backgroundColor;
     }
 
     border.width: outlined ? Math.max(1, Style.borderS * scaling) : 0
     border.color: {
         if (!enabled)
-            return Colors.bgTertiary;
+            return Colors.data.bgTertiary;
         if (pressed || hovered)
             return backgroundColor;
-        return outlined ? backgroundColor : Colors.transparent;
+        return outlined ? backgroundColor : Colors.data.transparent;
     }
 
     opacity: enabled ? 1.0 : 0.6
@@ -83,7 +83,7 @@ Rectangle {
             font.pointSize: root.iconSize
             color: {
                 if (!root.enabled)
-                    return Colors.bgSecondary;
+                    return Colors.data.bgSecondary;
                 if (root.outlined) {
                     if (root.pressed || root.hovered)
                         return root.backgroundColor;
@@ -109,7 +109,7 @@ Rectangle {
             font.weight: root.fontWeight
             color: {
                 if (!root.enabled)
-                    return Colors.bgSecondary;
+                    return Colors.data.bgSecondary;
                 if (root.outlined) {
                     if (root.hovered)
                         return root.backgroundColor;

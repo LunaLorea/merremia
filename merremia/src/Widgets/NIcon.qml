@@ -4,24 +4,24 @@ import qs.Commons
 import qs.Widgets
 
 Text {
-  id: root
+    id: root
 
-  property string icon: ""
+    property string icon: ""
 
-  visible: (icon !== undefined) && (icon !== "")
+    visible: (icon !== undefined) && (icon !== "")
 
-  text: {
-    if ((icon === undefined) || (icon == "")) {
-      return Icon.get(Icon.defaultIcon)
+    text: {
+        if ((icon === undefined) || (icon == "")) {
+            return Icon.get(Icon.defaultIcon);
+        }
+        if (Icon.get(icon) === undefined) {
+            Logger.warn("Icon", `"${icon}"`, "doesn't exist in the icons font");
+            Logger.callStack();
+            return Icon.get(Icon.defaultIcon);
+        }
+        return Icon.get(icon);
     }
-    if (Icon.get(icon) === undefined) {
-      Logger.warn("Icon", `"${icon}"`, "doesn't exist in the icons font")
-      Logger.callStack()
-      return Icon.get(Icon.defaultIcon)
-    }
-    return Icon.get(icon)
-  }
 
-  color: Colors.fgPrimary
-  verticalAlignment: Text.AlignVCenter
+    color: Colors.data.fgPrimary
+    verticalAlignment: Text.AlignVCenter
 }

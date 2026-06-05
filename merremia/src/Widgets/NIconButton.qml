@@ -20,10 +20,10 @@ Rectangle {
     property bool allowClickWhenDisabled: false
     property bool hovering: false
 
-    property color colorBg: Config.data.bar.capsule ? Colors.bgSecondary : Colors.transparent
-    property color colorFg: Colors.fgPrimary
-    property color colorBgHover: Colors.bgHighlight
-    property color colorFgHover: Colors.fgTertiary
+    property color colorBg: Config.data.bar.capsule ? Colors.data.bgSecondary : Colors.data.transparent
+    property color colorFg: Colors.data.fgPrimary
+    property color colorBgHover: Colors.data.bgHighlight
+    property color colorFgHover: Colors.data.fgTertiary
 
     signal entered
     signal exited

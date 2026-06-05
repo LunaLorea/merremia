@@ -19,7 +19,7 @@ Rectangle {
     implicitHeight: Style.capsuleHeight * scaling
 
     radius: Style.radiusS * scaling
-    color: Config.data.bar.capsule ? Colors.bgSecondary : Colors.transparent
+    color: Config.data.bar.capsule ? Colors.data.bgSecondary : Colors.data.transparent
 
     function format(template) {
         let result = template.replace(/{([^}]*)}/g, (_, key) => {
@@ -50,7 +50,7 @@ Rectangle {
 
                         font.pointSize: Style.fontSizeM * root.scaling
                         font.weight: Style.fontWeightBold
-                        color: Colors.fgSecondary
+                        color: Colors.data.fgSecondary
 
                         wrapMode: Text.WordWrap
                         Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter

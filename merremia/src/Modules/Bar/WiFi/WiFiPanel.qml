@@ -19,7 +19,7 @@ NPanel {
     onOpened: NetworkService.scan()
 
     panelContent: Rectangle {
-        color: Colors.transparent
+        color: Colors.data.transparent
 
         ColumnLayout {
             anchors.fill: parent
@@ -41,7 +41,7 @@ NPanel {
                     font.pointSize: Style.fontSizeL
                     font.weight: Style.fontWeightBold
                     Layout.fillWidth: true
-                    color: Colors.fgPrimary
+                    color: Colors.data.fgPrimary
                 }
 
                 NToggle {
@@ -76,10 +76,10 @@ NPanel {
                 visible: NetworkService.lastError.length > 0
                 Layout.fillWidth: true
                 Layout.preferredHeight: errorRow.implicitHeight + (Style.marginM * 2)
-                color: Qt.rgba(Colors.accLightred.r, Colors.accLightred.g, Colors.accLightred.b, 0.1)
+                color: Qt.rgba(Colors.data.accLightred.r, Colors.data.accLightred.g, Colors.data.accLightred.b, 0.1)
                 radius: Style.radiusS
                 border.width: Math.max(1, Style.borderS)
-                border.color: Colors.accLightred
+                border.color: Colors.data.accLightred
 
                 RowLayout {
                     id: errorRow
@@ -90,12 +90,12 @@ NPanel {
                     NIcon {
                         icon: "warning"
                         font.pointSize: Style.fontSizeL
-                        color: Colors.accLightred
+                        color: Colors.data.accLightred
                     }
 
                     NText {
                         text: NetworkService.lastError
-                        color: Colors.accLightred
+                        color: Colors.data.accLightred
                         font.pointSize: Style.fontSizeS
                         wrapMode: Text.Wrap
                         Layout.fillWidth: true
@@ -113,7 +113,7 @@ NPanel {
             Rectangle {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                color: Colors.transparent
+                color: Colors.data.transparent
 
                 // WiFi disabled state
                 ColumnLayout {
@@ -205,7 +205,7 @@ NPanel {
                                 opacity: (NetworkService.disconnectingFrom === modelData.ssid || NetworkService.forgettingNetwork === modelData.ssid) ? 0.6 : 1.0
 
                                 border.width: Math.max(1, Style.borderS)
-                                border.color: modelData.connected ? Colors.fgPrimary : Colors.fgTertiary
+                                border.color: modelData.connected ? Colors.data.fgPrimary : Colors.data.fgTertiary
 
                                 // Smooth opacity animation
                                 Behavior on opacity {
@@ -229,7 +229,7 @@ NPanel {
                                         NIcon {
                                             icon: NetworkService.signalIcon(modelData.signal)
                                             font.pointSize: Style.fontSizeXXL
-                                            color: modelData.connected ? Colors.fgPrimary : Colors.fgSecondary
+                                            color: modelData.connected ? Colors.data.fgPrimary : Colors.data.fgSecondary
                                         }
 
                                         MouseArea {
@@ -245,7 +245,7 @@ NPanel {
                                                 text: modelData.ssid
                                                 font.pointSize: Style.fontSizeM
                                                 font.weight: modelData.connected ? Style.fontWeightBold : Style.fontWeightMedium
-                                                color: Colors.fgTertiary
+                                                color: Colors.data.fgTertiary
                                                 elide: Text.ElideRight
                                                 Layout.fillWidth: true
                                             }
@@ -256,19 +256,19 @@ NPanel {
                                                 NText {
                                                     text: modelData.signal + "%"
                                                     font.pointSize: Style.fontSizeXXS
-                                                    color: Colors.fgTertiary
+                                                    color: Colors.data.fgTertiary
                                                 }
 
                                                 NText {
                                                     text: "•"
                                                     font.pointSize: Style.fontSizeXXS
-                                                    color: Colors.fgTertiary
+                                                    color: Colors.data.fgTertiary
                                                 }
 
                                                 NText {
                                                     text: NetworkService.isSecured(modelData.security) ? modelData.security : "Open"
                                                     font.pointSize: Style.fontSizeXXS
-                                                    color: Colors.fgTertiary
+                                                    color: Colors.data.fgTertiary
                                                 }
 
                                                 Item {
@@ -278,7 +278,7 @@ NPanel {
                                                 // Update the status badges area (around line 237)
                                                 Rectangle {
                                                     visible: modelData.connected && NetworkService.disconnectingFrom !== modelData.ssid
-                                                    color: Colors.bgPrimary
+                                                    color: Colors.data.bgPrimary
                                                     radius: height * 0.5
                                                     width: connectedText.implicitWidth + (Style.marginS * 2)
                                                     height: connectedText.implicitHeight + (Style.marginXXS * 2)
@@ -288,13 +288,13 @@ NPanel {
                                                         anchors.centerIn: parent
                                                         text: "WiFi Connected"
                                                         font.pointSize: Style.fontSizeXXS
-                                                        color: Colors.fgPrimary
+                                                        color: Colors.data.fgPrimary
                                                     }
                                                 }
 
                                                 Rectangle {
                                                     visible: NetworkService.disconnectingFrom === modelData.ssid
-                                                    color: Colors.accLightred
+                                                    color: Colors.data.accLightred
                                                     radius: height * 0.5
                                                     width: disconnectingText.implicitWidth + (Style.marginS * 2)
                                                     height: disconnectingText.implicitHeight + (Style.marginXXS * 2)
@@ -304,13 +304,13 @@ NPanel {
                                                         anchors.centerIn: parent
                                                         text: "Disconnecting..."
                                                         font.pointSize: Style.fontSizeXXS
-                                                        color: Colors.fgPrimary
+                                                        color: Colors.data.fgPrimary
                                                     }
                                                 }
 
                                                 Rectangle {
                                                     visible: NetworkService.forgettingNetwork === modelData.ssid
-                                                    color: Colors.accLightred
+                                                    color: Colors.data.accLightred
                                                     radius: height * 0.5
                                                     width: forgettingText.implicitWidth + (Style.marginS * 2)
                                                     height: forgettingText.implicitHeight + (Style.marginXXS * 2)
@@ -320,14 +320,14 @@ NPanel {
                                                         anchors.centerIn: parent
                                                         text: "Forgetting..."
                                                         font.pointSize: Style.fontSizeXXS
-                                                        color: Colors.fgPrimary
+                                                        color: Colors.data.fgPrimary
                                                     }
                                                 }
 
                                                 Rectangle {
                                                     visible: modelData.cached && !modelData.connected && NetworkService.forgettingNetwork !== modelData.ssid && NetworkService.disconnectingFrom !== modelData.ssid
-                                                    color: Colors.transparent
-                                                    border.color: Colors.fgTertiary
+                                                    color: Colors.data.transparent
+                                                    border.color: Colors.data.fgTertiary
                                                     border.width: Math.max(1, Style.borderS)
                                                     radius: height * 0.5
                                                     width: savedText.implicitWidth + (Style.marginS * 2)
@@ -338,7 +338,7 @@ NPanel {
                                                         anchors.centerIn: parent
                                                         text: "Saved"
                                                         font.pointSize: Style.fontSizeXXS
-                                                        color: Colors.fgSecondary
+                                                        color: Colors.data.fgSecondary
                                                     }
                                                 }
                                             }
@@ -351,7 +351,7 @@ NPanel {
                                             NBusyIndicator {
                                                 visible: NetworkService.connectingTo === modelData.ssid || NetworkService.disconnectingFrom === modelData.ssid || NetworkService.forgettingNetwork === modelData.ssid
                                                 running: visible
-                                                color: Colors.fgPrimary
+                                                color: Colors.data.fgPrimary
                                                 size: Style.baseWidgetSize * 0.5
                                             }
 
@@ -391,7 +391,7 @@ NPanel {
                                         visible: passwordSsid === modelData.ssid && NetworkService.disconnectingFrom !== modelData.ssid && NetworkService.forgettingNetwork !== modelData.ssid
                                         Layout.fillWidth: true
                                         height: passwordRow.implicitHeight + Style.marginS * 2
-                                        border.color: Colors.fgTertiary
+                                        border.color: Colors.data.fgTertiary
                                         border.width: Math.max(1, Style.borderS)
                                         radius: Style.radiusS
 
@@ -405,7 +405,7 @@ NPanel {
                                                 Layout.fillWidth: true
                                                 Layout.fillHeight: true
                                                 radius: Style.radiusXS
-                                                border.color: pwdInput.activeFocus ? Colors.fgSecondars : Colors.fgTertiary
+                                                border.color: pwdInput.activeFocus ? Colors.data.fgSecondars : Colors.data.fgTertiary
                                                 border.width: Math.max(1, Style.borderS)
 
                                                 TextInput {
@@ -481,13 +481,13 @@ NPanel {
                                                 NIcon {
                                                     icon: "trash"
                                                     font.pointSize: Style.fontSizeL
-                                                    color: Colors.accLightred
+                                                    color: Colors.data.accLightred
                                                 }
 
                                                 NText {
                                                     text: "Forget this network?"
                                                     font.pointSize: Style.fontSizeS
-                                                    color: Colors.accLightred
+                                                    color: Colors.data.accLightred
                                                     Layout.fillWidth: true
                                                 }
                                             }
@@ -496,7 +496,7 @@ NPanel {
                                                 id: forgetButton
                                                 text: "Forget"
                                                 fontSize: Style.fontSizeXXS
-                                                backgroundColor: Colors.accLightred
+                                                backgroundColor: Colors.data.accLightred
                                                 outlined: forgetButton.hovered ? false : true
                                                 onClicked: {
                                                     NetworkService.forget(modelData.ssid);

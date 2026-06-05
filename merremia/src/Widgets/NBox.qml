@@ -8,10 +8,10 @@ NBackground {
     id: root
     property bool highlighted: false
 
-    color: highlighted ? Colors.bgHighlight : Colors.bgSecondary
+    color: highlighted ? Colors.data.bgHighlight : Colors.data.bgSecondary
 
     radius: Style.radiusXS
-    border.color: Colors.fgTertiary
+    border.color: Colors.data.fgTertiary
     border.width: Math.max(1, Style.borderS * scaling)
     clip: true
 }

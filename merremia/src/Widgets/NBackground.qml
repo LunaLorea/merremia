@@ -6,7 +6,7 @@ Rectangle {
 
     radius: parent.radius || 0
 
-    color: Colors.bgSecondary
+    color: Colors.data.bgSecondary
     opacity: Config.data.bar.style.backgroundOpacity.bar
     clip: true
 }

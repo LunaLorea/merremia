@@ -74,7 +74,7 @@ Variants {
             }
 
             implicitHeight: (Style.barHeight + (Config.data.bar.floating ? Style.marginXS : 0)) * scaling
-            color: Colors.transparent
+            color: Colors.data.transparent
 
             Loader {
                 id: barLoader
@@ -126,7 +126,7 @@ Variants {
 
                         Rectangle {
                             anchors.fill: parent
-                            color: Colors.bgSecondary
+                            color: Colors.data.bgSecondary
                             opacity: Config.data.bar.style.backgroundOpacity.bar
                         }
 

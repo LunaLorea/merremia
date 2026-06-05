@@ -45,7 +45,7 @@ RowLayout {
         text: root.format(root.config.template)
         font.pointSize: Style.fontSizeL * scaling
         font.weight: Style.fontWeightBold
-        color: Colors.fgPrimary
+        color: Colors.data.fgPrimary
         Layout.fillWidth: true
     }
 

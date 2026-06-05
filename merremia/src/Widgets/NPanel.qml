@@ -16,7 +16,7 @@ Loader {
     property real preferredHeight: 700 * Math.sqrt(scaling)
     property real preferredWidthRatio
     property real preferredHeightRatio
-    property color panelBackgroundColor: Colors.bgPrimary
+    property color panelBackgroundColor: Colors.data.bgPrimary
     property bool draggable: false
 
     property bool panelAnchorHorizontalCenter: false
@@ -157,7 +157,7 @@ Loader {
             }
 
             visible: true
-            color: Qt.alpha(Colors.bgPrimary, dimmingOpacity)
+            color: Qt.alpha(Colors.data.bgPrimary, dimmingOpacity)
 
             WlrLayershell.exclusionMode: ExclusionMode.Ignore
             WlrLayershell.namespace: "custom-ui-panel"
@@ -203,14 +203,14 @@ Loader {
                     radius: panelBackground.radius
                     blur: 50 * scaling
                     spread: 2 * scaling
-                    color: Qt.darker(Colors.mPrimary)
+                    color: Qt.darker(Colors.data.mPrimary)
                 }
 
                 NBackground {
                     anchors.fill: parent
-                    color: Colors.bgPrimary
+                    color: Colors.data.bgPrimary
                 }
-                color: Colors.transparent
+                color: Colors.data.transparent
                 radius: Style.radiusXXS * scaling
 
                 //Dragging support
@@ -425,8 +425,8 @@ Loader {
                 Rectangle {
                     anchors.fill: parent
                     anchors.margins: 0
-                    color: Colors.transparent
-                    border.color: Colors.mPrimary
+                    color: Colors.data.transparent
+                    border.color: Colors.data.fgPrimary
                     border.width: Math.max(2, Style.borderL * scaling)
                     radius: parent.radius
                     visible: panelBackground.isDragged && dragHandler.active
@@ -437,8 +437,8 @@ Loader {
                     Rectangle {
                         anchors.fill: parent
                         anchors.margins: 0
-                        color: Colors.transparent
-                        border.color: Colors.mPrimary
+                        color: Colors.data.transparent
+                        border.color: Colors.data.fgSecondary
                         border.width: Math.max(1, Style.borderS * scaling)
                         radius: parent.radius
                         opacity: 0.3

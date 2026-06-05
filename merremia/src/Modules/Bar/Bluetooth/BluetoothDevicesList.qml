@@ -128,9 +128,9 @@ ColumnLayout {
                     fontWeight: Style.fontWeightMedium
                     backgroundColor: {
                         if (device.canDisconnect && !isBusy) {
-                            return Colors.accRed;
+                            return Colors.data.accRed;
                         }
-                        return Colors.bgTertiary;
+                        return Colors.data.bgTertiary;
                     }
                     tooltipText: root.tooltipText
                     text: {

@@ -5,7 +5,7 @@ import qs.Commons
 import qs.Services
 
 Rectangle {
-  width: parent.width
-  height: Math.max(1, Style.borderS * scaling)
-  color: Colors.mOutline
+    width: parent.width
+    height: Math.max(1, Style.borderS * scaling)
+    color: Colors.data.fgTertiary
 }
