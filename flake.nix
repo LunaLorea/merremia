@@ -14,8 +14,39 @@
   } @ inputs: let
     eachSystem = nixpkgs.lib.genAttrs (import systems);
   in {
+    packages = eachSystem (
+      system: let
+        pkgs = nixpkgs.legacyPackages.${system};
+      in {
+        default = pkgs.callPackage ./merremia/package.nix {};
+      }
+    );
+
     nixosModules = rec {
-      Merremia = ./nix/nixos.nix;
+      Merremia = {
+        lib,
+        pkgs,
+        ...
+      }: {
+        imports = [./nix/nixos-module.nix];
+        merremia.package =
+          lib.mkDefault
+          self.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      };
+      default = Merremia;
+    };
+
+    homeModules = rec {
+      Merremia = {
+        lib,
+        pkgs,
+        ...
+      }: {
+        imports = [./nix/home-module.nix];
+        merremia.package =
+          lib.mkDefault
+          self.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      };
       default = Merremia;
     };
 

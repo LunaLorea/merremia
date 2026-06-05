@@ -3,19 +3,17 @@
   config,
   lib,
   ...
-}: let
+}:
+let
   cfg = config.merremia;
-  build = import ./build.nix {
-    runCommandLocal = pkgs.runCommandLocal;
-    merremia = config.merremia;
-  };
-  inherit
-    (lib)
+  inherit (lib)
     mkIf
     mkOption
     mkEnableOption
+    types
     ;
-in {
+in
+{
   options.merremia = {
     enable = mkEnableOption "Merremia Shell";
     quickshell = {
@@ -24,6 +22,10 @@ in {
         default = pkgs.quickshell;
         description = "The quickshell package used to run the Merremia shell";
       };
+    };
+    package = mkOption {
+      type = lib.types.package;
+      description = "The merremia package to use.";
     };
     systemd = {
       enable = mkEnableOption "Merremia systemd service";
@@ -39,34 +41,61 @@ in {
         '';
       };
     };
+    configDir = mkOption {
+      type = types.path;
+      default =
+        let
+          name = "configDir";
+          configFile = pkgs.writeTextFile {
+            name = "config.json";
+            text = lib.toJSON (cfg.config // cfg.modules);
+          };
+          colorFile = pkgs.writeTextFile {
+            name = "colors.json";
+            text = (
+              let
+                theme = cfg.colors.colortheme;
+              in
+              lib.toJSON {
+                bgPrimary = theme.background.primary;
+                bgSecondary = theme.background.secondary;
+                bgTertiary = theme.background.tertiary;
+                bgSelection = theme.background.selection;
+                bgHighlight = theme.background.highlight;
+
+                fgPrimary = theme.foreground.primary;
+                fgSecondary = theme.foreground.secondary;
+                fgTertiary = theme.foreground.tertiary;
+
+                accOrange = theme.accent.orange;
+                accYellow = theme.accent.yellow;
+                accGreen = theme.accent.green;
+                accTurqouise = theme.accent.turquoise;
+                accAqua = theme.accent.aqua;
+                accPurple = theme.accent.purple;
+                accPink = theme.accent.pink;
+                accLightred = theme.accent.lightred;
+
+                transparent = "transparent";
+              }
+            );
+          };
+          buildCommand = ''
+            mkdir $out
+            cp ${configFile} $out/config.json
+            cp ${colorFile} $out/colors.json
+          '';
+        in
+        pkgs.runCommand name { } buildCommand;
+    };
+
   };
 
   imports = [
-    ../configuration
-    ../modules
+    ./configuration
+    ./modules
   ];
 
   config = mkIf cfg.enable {
-    environment.systemPackages = [cfg.quickshell.package pkgs.upower];
-    systemd.user.services.merremia = mkIf cfg.systemd.enable {
-      enable = true;
-
-      description = "merremia shell";
-      documentation = ["https://codeberg.org/lunalore/Merremia"];
-      after = [cfg.systemd.target];
-      wantedBy = [cfg.systemd.target];
-
-      path = [
-        pkgs.networkmanager
-      ];
-
-      serviceConfig = {
-        Type = "simple";
-        ExecStart = (lib.getExe cfg.quickshell.package) + " -p ${build}/shell";
-        Restart = "on-failure";
-      };
-
-      restartIfChanged = true;
-    };
   };
 }
