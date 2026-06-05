@@ -3,24 +3,34 @@
   lib,
   config,
   ...
-}: let
+}:
+let
   cfg = config.merremia;
-  inherit
-    (lib)
+  inherit (lib)
     mkIf
     ;
-in {
-  imports = [./commons.nix];
+in
+{
+  imports = [ ./common.nix ];
 
   systemd.user.services.merremia = mkIf cfg.systemd.enable {
     Unit = {
       Description = "merremia shell";
-      Documentation = ["https://codeberg.org/lunalore/Merremia"];
-      PartOf = [cfg.systemd.target];
-      After = [cfg.systemd.target];
+      Documentation = [ "https://codeberg.org/lunalore/Merremia" ];
+      PartOf = [ config.wayland.systemd.target ];
+      After = [ config.wayland.systemd.target ];
+      X-Restart-Triggers = [ cfg.configDir ];
     };
 
     Service = {
+      Environment = [
+        "MERREMIA_CONFIG_DIR=${cfg.configDir}"
+      ];
+      ExecStart = lib.getExe (
+        config.merremia.package.override { quickshell = config.merremia.quickshell.package; }
+      );
+      Restart = "on-failure";
     };
+    Install.WantedBy = [ config.wayland.systemd.target ];
   };
 }
