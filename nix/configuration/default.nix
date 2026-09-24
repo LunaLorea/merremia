@@ -3,17 +3,15 @@
   lib,
   pkgs,
   ...
-}: let
+}:
+let
   cfg = config.merremia.config;
-  inherit
-    (lib)
+  inherit (lib)
     mkOption
     types
     ;
-  mkQmlListFromList = list:
-    if list == []
-    then ""
-    else ''"${lib.strings.concatStringsSep "\",\n          \"" list}"'';
+  mkQmlListFromList =
+    list: if list == [ ] then "" else ''"${lib.strings.concatStringsSep "\",\n          \"" list}"'';
 
   mkMonitorsList = name: attrs: ''
     {
@@ -57,7 +55,8 @@
       property string cacheDir: Quickshell.env("HOME") + "/.cache" + "/" + shellName + "/"
     }
   '';
-in {
+in
+{
   options.merremia.config = {
   };
   imports = [

@@ -1,4 +1,4 @@
-{lib, ...}: rec {
+{ lib, ... }: rec {
   fromYaml = import ./fromYaml.nix lib;
   readYaml = file: fromYaml (builtins.readFile file);
 

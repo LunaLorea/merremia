@@ -1,5 +1,4 @@
-lib: attrs:
-with attrs; {
+lib: attrs: with attrs; {
   background = {
     primary = lib.mkDefault ("#" + base00);
     secondary = lib.mkDefault ("#" + base01);

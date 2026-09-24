@@ -13,6 +13,11 @@ in
 {
   imports = [ ./common.nix ];
 
+  home.packages = [
+    (config.merremia.packages.bar.override { quickshell = config.merremia.quickshell.package; })
+    (config.merremia.packages.wallpaper.override { quickshell = config.merremia.quickshell.package; })
+  ];
+
   systemd.user.services.merremia = mkIf cfg.systemd.enable {
     Unit = {
       Description = "merremia shell";
@@ -26,7 +31,7 @@ in
         "MERREMIA_CONFIG_DIR=${cfg.configDir}"
       ];
       ExecStart = lib.getExe (
-        config.merremia.package.override { quickshell = config.merremia.quickshell.package; }
+        config.merremia.packages.bar.override { quickshell = config.merremia.quickshell.package; }
       );
       Restart = "on-failure";
     };

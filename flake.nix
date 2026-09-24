@@ -6,58 +6,73 @@
     systems.url = "github:nix-systems/default";
   };
 
-  outputs = {
-    self,
-    nixpkgs,
-    systems,
-    ...
-  } @ inputs: let
-    eachSystem = nixpkgs.lib.genAttrs (import systems);
-  in {
-    packages = eachSystem (
-      system: let
-        pkgs = nixpkgs.legacyPackages.${system};
-      in {
-        default = pkgs.callPackage ./merremia/package.nix {};
-      }
-    );
+  outputs =
+    {
+      self,
+      nixpkgs,
+      systems,
+      ...
+    }@inputs:
+    let
+      eachSystem = nixpkgs.lib.genAttrs (import systems);
+    in
+    {
+      packages = eachSystem (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        rec {
+          default = bar;
+          bar = pkgs.callPackage ./bar/package.nix { };
+          wallpaper = pkgs.callPackage ./wallpaper/package.nix { };
+        }
+      );
 
-    nixosModules = rec {
-      Merremia = {
-        lib,
-        pkgs,
-        ...
-      }: {
-        imports = [./nix/nixos-module.nix];
-        merremia.package =
-          lib.mkDefault
-          self.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      nixosModules = rec {
+        Merremia =
+          {
+            lib,
+            pkgs,
+            ...
+          }:
+          {
+            imports = [ ./nix/nixos-module.nix ];
+            merremia.packages.bar = lib.mkDefault self.packages.${pkgs.stdenv.hostPlatform.system}.default;
+            merremia.packages.wallpaper =
+              lib.mkDefault
+                self.packages.${pkgs.stdenv.hostPlatform.system}.wallpaper;
+          };
+        default = Merremia;
       };
-      default = Merremia;
-    };
 
-    homeModules = rec {
-      Merremia = {
-        lib,
-        pkgs,
-        ...
-      }: {
-        imports = [./nix/home-module.nix];
-        merremia.package =
-          lib.mkDefault
-          self.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      homeModules = rec {
+        Merremia =
+          {
+            lib,
+            pkgs,
+            ...
+          }:
+          {
+            imports = [ ./nix/home-module.nix ];
+            merremia.packages.bar = lib.mkDefault self.packages.${pkgs.stdenv.hostPlatform.system}.default;
+            merremia.packages.wallpaper =
+              lib.mkDefault
+                self.packages.${pkgs.stdenv.hostPlatform.system}.wallpaper;
+          };
+        default = Merremia;
       };
-      default = Merremia;
+
+      devShells = eachSystem (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        {
+          default = pkgs.callPackage ./nix/shell.nix { };
+        }
+      );
+
+      lib = import ./lib { lib = nixpkgs.lib; };
     };
-
-    devShells = eachSystem (
-      system: let
-        pkgs = nixpkgs.legacyPackages.${system};
-      in {
-        default = pkgs.callPackage ./nix/shell.nix {};
-      }
-    );
-
-    lib = import ./lib {lib = nixpkgs.lib;};
-  };
 }

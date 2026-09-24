@@ -23,8 +23,16 @@ in
   };
   config = {
     services.upower.enable = mkIf cfg.modules.bar.widgets.battery.enable true;
+
+    environment.systemPackages = [
+      config.merremia.packages.bar.override
+      { quickshell = config.merremia.quickshell.package; }
+      config.merremia.packages.wallpaper.override
+      { quickshell = config.merremia.quickshell.package; }
+    ];
+
     systemd.user.services.merremia = mkIf cfg.systemd.enable {
-      enable = true;
+      enable = false;
 
       description = "merremia shell";
       documentation = [ "https://codeberg.org/lunalore/Merremia" ];
@@ -42,7 +50,7 @@ in
       serviceConfig = {
         Type = "simple";
         ExecStart = lib.getExe (
-          config.merremia.package.override { quickshell = config.merremia.quickshell.package; }
+          config.merremia.packages.bar.override { quickshell = config.merremia.quickshell.package; }
         );
         Restart = "on-failure";
       };

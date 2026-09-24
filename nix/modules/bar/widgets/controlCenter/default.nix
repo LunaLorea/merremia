@@ -2,14 +2,15 @@
   lib,
   config,
   ...
-}: let
+}:
+let
   cfg = config.merremia.modules.bar.widgets.controlCenter;
-  inherit
-    (lib)
+  inherit (lib)
     mkOption
     types
     ;
-in {
+in
+{
   imports = [
     ./widgets/profileCard.nix
   ];

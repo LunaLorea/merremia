@@ -1,0 +1,142 @@
+{
+  "bar": {
+    "autoHide": {
+      "enable": false,
+      "takeupSpace": false,
+      "timer": 200.0
+    },
+    "enable": true,
+    "monitors": {
+      "*": {
+        "enable": true,
+        "position": "top",
+        "widgets": {
+          "left": [
+            "systemMonitor",
+            "workspaces"
+          ],
+          "middle": [
+            "clock"
+          ],
+          "right": [
+            "pomodoro",
+            "battery",
+            "wifi",
+            "bluetooth",
+            "audio",
+            "controlCenter"
+          ],
+          "widgetSeparator": false
+        }
+      }
+    },
+    "style": {
+      "backgroundOpacity": {
+        "bar": 1.0,
+        "section": 0.0
+      },
+      "floating": false
+    },
+    "widgets": {
+      "battery": {
+        "enable": true,
+        "template": "{icon} {percent}%",
+        "tooltipTemplate": "Charge: {percent}%\n{state}\nTime to {timeState}: {time}"
+      },
+      "clock": {
+        "template": "{hh:mm:ss}",
+        "tooltipTemplate": "Today is {dddd, dd.MM.yy}"
+      },
+      "controlCenter": {
+        "widgets": {
+          "profileCard": {
+            "template": "{user}@{hostname}"
+          }
+        }
+      }
+    }
+  },
+  "colors": {
+    "colorQml": "/home/luna/temp",
+    "colortheme": {
+      "accent": {
+        "aqua": "#67dce8",
+        "green": "#98dc62",
+        "lightred": "#ff8ad8",
+        "orange": "#ff988d",
+        "pink": "#dd98ff",
+        "purple": "#98baff",
+        "turquoise": "#67ea9c",
+        "yellow": "#ddba5c"
+      },
+      "background": {
+        "highlight": "#d64436",
+        "primary": "#140301",
+        "secondary": "#64120a",
+        "selection": "#a4281c",
+        "tertiary": "#fff2f1"
+      },
+      "foreground": {
+        "primary": "#ff8f83",
+        "secondary": "#f86758",
+        "tertiary": "#ffbeb5"
+      }
+    },
+    "themes": {
+      "merremia-dark": {
+        "accent": {
+          "aqua": "#67dce8",
+          "green": "#98dc62",
+          "lightred": "#ff8ad8",
+          "orange": "#ff988d",
+          "pink": "#dd98ff",
+          "purple": "#98baff",
+          "turquoise": "#67ea9c",
+          "yellow": "#ddba5c"
+        },
+        "background": {
+          "highlight": "#d64436",
+          "primary": "#140301",
+          "secondary": "#64120a",
+          "selection": "#a4281c",
+          "tertiary": "#fff2f1"
+        },
+        "foreground": {
+          "primary": "#ff8f83",
+          "secondary": "#f86758",
+          "tertiary": "#ffbeb5"
+        }
+      },
+      "merremia-light": {
+        "accent": {
+          "aqua": "#67dce8",
+          "green": "#98dc62",
+          "lightred": "#ff8ad8",
+          "orange": "#ff988d",
+          "pink": "#dd98ff",
+          "purple": "#98baff",
+          "turquoise": "#67ea9c",
+          "yellow": "#ddba5c"
+        },
+        "background": {
+          "highlight": "#f86758",
+          "primary": "#fff2f1",
+          "secondary": "#ffbeb5",
+          "selection": "#ff8f83",
+          "tertiary": "#140301"
+        },
+        "foreground": {
+          "primary": "#a4281c",
+          "secondary": "#d64436",
+          "tertiary": "#64120a"
+        }
+      }
+    }
+  },
+  "monitors": [
+    {
+      "name": "*",
+      "scale": 1.0
+    }
+  ]
+}

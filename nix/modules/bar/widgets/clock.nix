@@ -2,15 +2,16 @@
   lib,
   config,
   ...
-}: let
+}:
+let
   cfg = config.merremia.modules.bar.widgets.clock;
-  inherit
-    (lib)
+  inherit (lib)
     mkIf
     mkOption
     types
     ;
-in {
+in
+{
   options.merremia.modules.bar.widgets.clock = {
     template = mkOption {
       description = "A string describing the way the clock is displayed. Text inside {} will be replaced according to https://doc.qt.io/qt-6/qml-qtqml-qt.html#formatDateTime-method.";

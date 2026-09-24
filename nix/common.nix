@@ -23,9 +23,15 @@ in
         description = "The quickshell package used to run the Merremia shell";
       };
     };
-    package = mkOption {
-      type = lib.types.package;
-      description = "The merremia package to use.";
+    packages = {
+      bar = mkOption {
+        type = lib.types.package;
+        description = "The merremia package to use.";
+      };
+      wallpaper = mkOption {
+        type = lib.types.package;
+        description = "The merremia package to use.";
+      };
     };
     systemd = {
       enable = mkEnableOption "Merremia systemd service";
@@ -83,6 +89,7 @@ in
           buildCommand = ''
             mkdir $out
             cp ${configFile} $out/config.json
+            cat ${configFile}
             cp ${colorFile} $out/colors.json
           '';
         in
