@@ -1,5 +1,5 @@
 # Merremia
-[![Static Badge](https://img.shields.io/badge/forgejo-origin-green?logo=forgejo)
+[![Static Badge](https://img.shields.io/badge/lorea.dev-origin-green?logo=forgejo)
 ](https://git.lorea.dev/luna/Merremia) [![Static Badge](https://img.shields.io/badge/codeberg-mirror-blue?logo=codeberg)](https://codeberg.org/lunalorea/Merremia) [![Static Badge](https://img.shields.io/badge/github-mirror-blue?logo=github)
 ](https://github.com/LunaLorea/merremia) <br>
 System shell based on quickshell and configured using nix options.
