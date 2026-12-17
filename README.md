@@ -1,11 +1,14 @@
 # Merremia
+[![Static Badge](https://img.shields.io/badge/forgejo-origin-green?logo=forgejo)
+](https://git.lorea.dev/luna/Merremia) [![Static Badge](https://img.shields.io/badge/codeberg-mirror-blue?logo=codeberg)](https://codeberg.org/lunalorea/Merremia) [![Static Badge](https://img.shields.io/badge/github-mirror-blue?logo=github)
+](https://github.com/LunaLorea/merremia) <br>
 System shell based on quickshell and configured using nix options.
 
 ## Getting Started
 Add required input 
 ```nix
 merremia = {
-  url = "git+https://codeberg.org/lunalorea/Merremia?ref=main";
+  url = "git+https://git.lorea.dev/luna/merremia.git";
 };
 ```
 and enable the module
@@ -22,7 +25,7 @@ modules = [ merremia.nixosModules.default ]; # Imports the merremia nix config, 
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
     merremia = {
-      url = "git+https://codeberg.org/lunalorea/Merremia?ref=main";
+      url = "git+https://git.lorea.dev/luna/merremia.git";
       inputs.nixpkgs.follows = "nixpkgs"; # Make sure dependencies are not installed twice by using the same version of nixpkgs. Lowers reproducabillity, by bugs try without this option.
     };
   };
@@ -51,7 +54,7 @@ Find the most important options [here](docs/configuration.md)
 ## Development
 Clone repository:
 ```console
-git clone ssh://git@codeberg.org/lunalorea/Merremia.git
+git clone ssh://git@git.lorea.dev:23/luna/Merremia.git
 ```
 #### Active development:
 If you run
@@ -64,7 +67,7 @@ Make sure your System config is set up according to the [Getting Started](#getti
 Change the url in your flake from
 ```nix
 merremia = {
-  url = "git+https://codeberg.org/lunalorea/Merremia?ref=main";
+  url = "git+https://git.lorea.dev/luna/merremia.git";
 };
 ```
 to
